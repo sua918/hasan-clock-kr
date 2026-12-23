@@ -1,0 +1,15 @@
+{
+  "name": "hasan-clock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "하산 시계: AI가 말한 산행 시간과 일몰을 맞춰 늦어도 몇 시에 출발해야 하는지 알려 주는 서비스",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

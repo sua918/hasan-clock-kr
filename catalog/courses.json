@@ -1,0 +1,1067 @@
+{
+  "about": "AI 답에 나온 산행 코스 사전. 좌표는 들머리(출발 지점) 근처를 소수 둘째 자리로 적었다. 좌표가 몇 km 달라도 일몰 계산은 1분 안팎만 달라진다. control은 공식 페이지에서 확인한 값만 넣었고, 확인하지 못한 구간은 null이다. aliases는 그 말만 나와도 이 코스로 보고, hints는 같은 문장·문단에 산 이름이 함께 나올 때만 이 코스로 본다.",
+  "checked": "2026-12-23",
+  "sources": {
+    "knps-entry": {
+      "title": "국립공원공단 입산시간지정제 · 탐방로별 입산시간 지정",
+      "url": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000198"
+    },
+    "hallasan-trails": {
+      "title": "한라산국립공원관리소 탐방로 안내",
+      "url": "https://www.jeju.go.kr/hallasan/info/info/info.htm"
+    }
+  },
+  "mountains": [
+    {
+      "name": "설악산",
+      "aliases": [
+        "설악산",
+        "설악"
+      ],
+      "park": "설악산국립공원",
+      "peaks": [
+        "대청봉",
+        "마등령",
+        "권금성",
+        "토왕성",
+        "비선대"
+      ]
+    },
+    {
+      "name": "한라산",
+      "aliases": [
+        "한라산",
+        "백록담"
+      ],
+      "park": "한라산국립공원",
+      "peaks": [
+        "백록담",
+        "사라오름",
+        "윗세오름"
+      ]
+    },
+    {
+      "name": "태백산",
+      "aliases": [
+        "태백산"
+      ],
+      "park": "태백산국립공원",
+      "peaks": [
+        "장군봉",
+        "문수봉",
+        "천제단"
+      ]
+    },
+    {
+      "name": "소백산",
+      "aliases": [
+        "소백산"
+      ],
+      "park": "소백산국립공원",
+      "peaks": [
+        "비로봉",
+        "연화봉"
+      ]
+    },
+    {
+      "name": "덕유산",
+      "aliases": [
+        "덕유산",
+        "향적봉"
+      ],
+      "park": "덕유산국립공원",
+      "peaks": [
+        "향적봉",
+        "설천봉"
+      ]
+    },
+    {
+      "name": "함백산",
+      "aliases": [
+        "함백산"
+      ],
+      "park": "태백산국립공원",
+      "peaks": []
+    },
+    {
+      "name": "계방산",
+      "aliases": [
+        "계방산"
+      ],
+      "park": "오대산국립공원",
+      "peaks": []
+    },
+    {
+      "name": "선자령",
+      "aliases": [
+        "선자령"
+      ],
+      "park": null,
+      "peaks": []
+    },
+    {
+      "name": "지리산",
+      "aliases": [
+        "지리산",
+        "천왕봉"
+      ],
+      "park": "지리산국립공원",
+      "peaks": [
+        "천왕봉",
+        "노고단",
+        "세석"
+      ]
+    },
+    {
+      "name": "북한산",
+      "aliases": [
+        "북한산"
+      ],
+      "park": "북한산국립공원",
+      "peaks": [
+        "백운대",
+        "인수봉",
+        "문수봉",
+        "대남문",
+        "족두리봉",
+        "사모바위"
+      ]
+    },
+    {
+      "name": "도봉산",
+      "aliases": [
+        "도봉산"
+      ],
+      "park": "북한산국립공원",
+      "peaks": [
+        "자운봉",
+        "신선대",
+        "오봉"
+      ]
+    },
+    {
+      "name": "사패산",
+      "aliases": [
+        "사패산"
+      ],
+      "park": "북한산국립공원",
+      "peaks": []
+    },
+    {
+      "name": "인왕산",
+      "aliases": [
+        "인왕산"
+      ],
+      "park": null,
+      "peaks": [
+        "범바위"
+      ]
+    },
+    {
+      "name": "아차산",
+      "aliases": [
+        "아차산"
+      ],
+      "park": null,
+      "peaks": [
+        "용마산"
+      ]
+    },
+    {
+      "name": "안산",
+      "aliases": [
+        "안산자락길",
+        "안산 자락길",
+        "안산"
+      ],
+      "park": null,
+      "peaks": [
+        "봉수대"
+      ]
+    },
+    {
+      "name": "청계산",
+      "aliases": [
+        "청계산"
+      ],
+      "park": null,
+      "peaks": [
+        "매봉",
+        "옥녀봉",
+        "이수봉"
+      ]
+    },
+    {
+      "name": "남산",
+      "aliases": [
+        "남산"
+      ],
+      "park": null,
+      "peaks": []
+    },
+    {
+      "name": "관악산",
+      "aliases": [
+        "관악산"
+      ],
+      "park": null,
+      "peaks": [
+        "연주대"
+      ]
+    },
+    {
+      "name": "불암산",
+      "aliases": [
+        "불암산"
+      ],
+      "park": null,
+      "peaks": [
+        "공릉산"
+      ]
+    },
+    {
+      "name": "검단산",
+      "aliases": [
+        "검단산"
+      ],
+      "park": null,
+      "peaks": []
+    },
+    {
+      "name": "광교산",
+      "aliases": [
+        "광교산"
+      ],
+      "park": null,
+      "peaks": [
+        "형제봉",
+        "시루봉"
+      ]
+    },
+    {
+      "name": "마니산",
+      "aliases": [
+        "마니산",
+        "참성단"
+      ],
+      "park": null,
+      "peaks": [
+        "참성단"
+      ]
+    },
+    {
+      "name": "주왕산",
+      "aliases": [
+        "주왕산"
+      ],
+      "park": "주왕산국립공원",
+      "peaks": [
+        "장군봉",
+        "주봉"
+      ]
+    },
+    {
+      "name": "내장산",
+      "aliases": [
+        "내장산"
+      ],
+      "park": "내장산국립공원",
+      "peaks": [
+        "서래봉",
+        "신선봉"
+      ]
+    },
+    {
+      "name": "계룡산",
+      "aliases": [
+        "계룡산"
+      ],
+      "park": "계룡산국립공원",
+      "peaks": [
+        "관음봉",
+        "천황봉",
+        "삼불봉"
+      ]
+    },
+    {
+      "name": "금련산",
+      "aliases": [
+        "금련산"
+      ],
+      "park": null,
+      "peaks": []
+    }
+  ],
+  "courses": [
+    {
+      "id": "seorak-gongryong",
+      "mountain": "설악산",
+      "name": "공룡능선",
+      "en": "SEORAKSAN GONGRYONG RIDGE",
+      "aliases": [
+        "공룡능선"
+      ],
+      "trailhead": "설악동 소공원",
+      "lat": 38.17,
+      "lon": 128.49,
+      "control": {
+        "source": "knps-entry",
+        "point": "비선대탐방지원센터 · 비선대 → 마등령 방향",
+        "winter": [
+          "04:00",
+          "10:00"
+        ],
+        "summer": [
+          "03:00",
+          "11:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)",
+        "note": "비선대 → 양폭 방향으로 돌면 동절기 04:00~12:00"
+      },
+      "hints": []
+    },
+    {
+      "id": "seorak-ulsanbawi",
+      "mountain": "설악산",
+      "name": "울산바위",
+      "en": "SEORAKSAN ULSANBAWI",
+      "aliases": [
+        "울산바위"
+      ],
+      "trailhead": "설악동 소공원",
+      "lat": 38.17,
+      "lon": 128.49,
+      "control": {
+        "source": "knps-entry",
+        "type": "sunlimit",
+        "point": "설악동 소공원 입구 · 소공원 ↔ 울산바위"
+      },
+      "hints": []
+    },
+    {
+      "id": "seorak-osaek",
+      "mountain": "설악산",
+      "name": "오색 → 대청봉",
+      "en": "SEORAKSAN OSAEK DAECHEONGBONG",
+      "aliases": [
+        "오색",
+        "대청봉"
+      ],
+      "trailhead": "남설악탐방지원센터(오색)",
+      "lat": 38.08,
+      "lon": 128.48,
+      "control": {
+        "source": "knps-entry",
+        "point": "남설악탐방지원센터 · 오색 → 대청봉 방향",
+        "winter": [
+          "04:00",
+          "11:00"
+        ],
+        "summer": [
+          "03:00",
+          "12:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "halla-seongpanak",
+      "mountain": "한라산",
+      "name": "성판악 → 백록담",
+      "en": "HALLASAN SEONGPANAK",
+      "aliases": [
+        "성판악"
+      ],
+      "default": true,
+      "trailhead": "성판악 탐방안내소",
+      "lat": 33.38,
+      "lon": 126.62,
+      "control": null,
+      "official": {
+        "source": "hallasan-trails",
+        "text": "성판악탐방로는 탐방예약 필수, 9.6 km(진달래밭 3시간, 정상 5시간)"
+      },
+      "hints": []
+    },
+    {
+      "id": "halla-gwaneumsa",
+      "mountain": "한라산",
+      "name": "관음사 → 백록담",
+      "en": "HALLASAN GWANEUMSA",
+      "aliases": [],
+      "trailhead": "관음사 지구",
+      "lat": 33.42,
+      "lon": 126.55,
+      "control": null,
+      "official": {
+        "source": "hallasan-trails",
+        "text": "관음사탐방로는 탐방예약 필수, 8.7 km(삼각봉 3시간 20분, 정상 5시간)"
+      },
+      "hints": [
+        "관음사"
+      ]
+    },
+    {
+      "id": "taebaek-yuilsa",
+      "mountain": "태백산",
+      "name": "유일사 → 천제단",
+      "en": "TAEBAEKSAN YUILSA",
+      "aliases": [
+        "유일사"
+      ],
+      "default": true,
+      "trailhead": "유일사탐방지원센터",
+      "lat": 37.11,
+      "lon": 128.95,
+      "control": {
+        "source": "knps-entry",
+        "point": "유일사탐방지원센터",
+        "winter": [
+          "04:00",
+          "15:00"
+        ],
+        "summer": [
+          "03:00",
+          "16:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "sobaek-cheondong",
+      "mountain": "소백산",
+      "name": "천동 → 비로봉",
+      "en": "SOBAEKSAN CHEONDONG",
+      "aliases": [],
+      "default": true,
+      "trailhead": "천동탐방지원센터",
+      "lat": 36.95,
+      "lon": 128.43,
+      "control": {
+        "source": "knps-entry",
+        "point": "천동탐방지원센터",
+        "winter": [
+          "05:00",
+          "13:00"
+        ],
+        "summer": [
+          "04:00",
+          "14:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": [
+        "천동"
+      ]
+    },
+    {
+      "id": "deogyu-gondola",
+      "mountain": "덕유산",
+      "name": "곤돌라 설천봉 → 향적봉",
+      "en": "DEOGYUSAN SEOLCHEONBONG",
+      "aliases": [
+        "설천봉"
+      ],
+      "default": true,
+      "trailhead": "설천봉(곤돌라 상부)",
+      "lat": 35.86,
+      "lon": 127.75,
+      "control": {
+        "source": "knps-entry",
+        "point": "설천봉",
+        "winter": [
+          "05:00",
+          "15:00"
+        ],
+        "summer": [
+          "04:00",
+          "16:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": [
+        "곤돌라"
+      ]
+    },
+    {
+      "id": "hambaek-manhangjae",
+      "mountain": "함백산",
+      "name": "만항재 → 함백산",
+      "en": "HAMBAEKSAN MANHANGJAE",
+      "aliases": [
+        "만항재"
+      ],
+      "default": true,
+      "trailhead": "만항재",
+      "lat": 37.15,
+      "lon": 128.92,
+      "control": {
+        "source": "knps-entry",
+        "point": "만항재 · 함백산 방향",
+        "winter": [
+          "04:00",
+          "16:00"
+        ],
+        "summer": [
+          "03:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "gyebang-unduryeong",
+      "mountain": "계방산",
+      "name": "운두령 → 계방산",
+      "en": "GYEBANGSAN UNDURYEONG",
+      "aliases": [
+        "운두령"
+      ],
+      "default": true,
+      "trailhead": "운두령",
+      "lat": 37.78,
+      "lon": 128.46,
+      "control": {
+        "source": "knps-entry",
+        "point": "운두령정상 · 계방산 방향",
+        "winter": [
+          "05:00",
+          "14:00"
+        ],
+        "summer": [
+          "04:00",
+          "15:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "seonjaryeong",
+      "mountain": "선자령",
+      "name": "대관령 순환",
+      "en": "SEONJARYEONG LOOP",
+      "aliases": [],
+      "default": true,
+      "trailhead": "대관령마을휴게소",
+      "lat": 37.69,
+      "lon": 128.75,
+      "control": null,
+      "hints": [
+        "대관령"
+      ]
+    },
+    {
+      "id": "jiri-jungsanri",
+      "mountain": "지리산",
+      "name": "중산리 → 천왕봉",
+      "en": "JIRISAN JUNGSANRI",
+      "aliases": [],
+      "default": true,
+      "trailhead": "중산리탐방지원센터",
+      "lat": 35.28,
+      "lon": 127.73,
+      "control": {
+        "source": "knps-entry",
+        "point": "중산리탐방지원센터",
+        "winter": [
+          "04:00",
+          "13:00"
+        ],
+        "summer": [
+          "03:00",
+          "14:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": [
+        "중산리"
+      ]
+    },
+    {
+      "id": "bukhan-baegundae",
+      "mountain": "북한산",
+      "name": "백운대",
+      "en": "BUKHANSAN BAEGUNDAE",
+      "aliases": [
+        "백운대"
+      ],
+      "default": true,
+      "trailhead": "백운탐방지원센터",
+      "lat": 37.66,
+      "lon": 127,
+      "control": {
+        "source": "knps-entry",
+        "point": "백운탐방지원센터 ~ 백운대",
+        "winter": [
+          "04:00",
+          "16:00"
+        ],
+        "summer": [
+          "04:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          12,
+          1,
+          2
+        ],
+        "winterLabel": "동절기(12~2월)",
+        "summerLabel": "하절기(3~11월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "bukhan-uiryeong",
+      "mountain": "북한산",
+      "name": "우이령길",
+      "en": "BUKHANSAN UIRYEONG",
+      "aliases": [
+        "우이령"
+      ],
+      "trailhead": "우이령길 입구",
+      "lat": 37.66,
+      "lon": 127.01,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "bukhan-sanseong",
+      "mountain": "북한산",
+      "name": "북한산성 계곡길",
+      "en": "BUKHANSANSEONG VALLEY",
+      "aliases": [
+        "북한산성"
+      ],
+      "trailhead": "북한산성탐방지원센터",
+      "lat": 37.66,
+      "lon": 126.95,
+      "control": {
+        "source": "knps-entry",
+        "point": "북한산성계곡 ~ 대남문",
+        "winter": [
+          "04:00",
+          "16:00"
+        ],
+        "summer": [
+          "04:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          12,
+          1,
+          2
+        ],
+        "winterLabel": "동절기(12~2월)",
+        "summerLabel": "하절기(3~11월)"
+      },
+      "hints": []
+    },
+    {
+      "id": "bukhan-dulle",
+      "mountain": "북한산",
+      "name": "북한산 둘레길",
+      "en": "BUKHANSAN DULLE-GIL",
+      "aliases": [
+        "구름정원길",
+        "북한산 둘레길"
+      ],
+      "trailhead": "북한산 둘레길(구간마다 다름)",
+      "lat": 37.63,
+      "lon": 126.93,
+      "control": null,
+      "hints": [
+        "둘레길"
+      ]
+    },
+    {
+      "id": "dobong-main",
+      "mountain": "도봉산",
+      "name": "도봉 주능선",
+      "en": "DOBONGSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "도봉탐방지원센터",
+      "lat": 37.69,
+      "lon": 127.04,
+      "control": {
+        "source": "knps-entry",
+        "point": "서원교 ~ 도봉주능선",
+        "winter": [
+          "04:00",
+          "16:00"
+        ],
+        "summer": [
+          "04:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          12,
+          1,
+          2
+        ],
+        "winterLabel": "동절기(12~2월)",
+        "summerLabel": "하절기(3~11월)"
+      },
+      "hints": [
+        "신선대",
+        "자운봉"
+      ]
+    },
+    {
+      "id": "dobong-dulle",
+      "mountain": "도봉산",
+      "name": "도봉산 둘레길",
+      "en": "DOBONGSAN DULLE-GIL",
+      "aliases": [
+        "도봉산 둘레길"
+      ],
+      "trailhead": "도봉산 둘레길",
+      "lat": 37.69,
+      "lon": 127.04,
+      "control": null,
+      "hints": [
+        "둘레길"
+      ]
+    },
+    {
+      "id": "sapae-songchu",
+      "mountain": "사패산",
+      "name": "송추 → 사패산",
+      "en": "SAPAESAN SONGCHU",
+      "aliases": [],
+      "default": true,
+      "trailhead": "송추분소",
+      "lat": 37.72,
+      "lon": 126.97,
+      "control": {
+        "source": "knps-entry",
+        "point": "원각사 ~ 사패산",
+        "winter": [
+          "04:00",
+          "16:00"
+        ],
+        "summer": [
+          "04:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          12,
+          1,
+          2
+        ],
+        "winterLabel": "동절기(12~2월)",
+        "summerLabel": "하절기(3~11월)"
+      },
+      "hints": [
+        "송추"
+      ]
+    },
+    {
+      "id": "inwang",
+      "mountain": "인왕산",
+      "name": "성곽길 정상 왕복",
+      "en": "INWANGSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "경복궁역·사직단",
+      "lat": 37.58,
+      "lon": 126.97,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "acha",
+      "mountain": "아차산",
+      "name": "정상·해맞이광장",
+      "en": "ACHASAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "아차산역·아차산생태공원",
+      "lat": 37.55,
+      "lon": 127.1,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "acha-yongma",
+      "mountain": "아차산",
+      "name": "아차산 → 용마산",
+      "en": "ACHASAN YONGMASAN",
+      "aliases": [],
+      "trailhead": "아차산역",
+      "lat": 37.55,
+      "lon": 127.09,
+      "control": null,
+      "hints": [
+        "용마산"
+      ]
+    },
+    {
+      "id": "ansan",
+      "mountain": "안산",
+      "name": "안산자락길",
+      "en": "ANSAN JARAK-GIL",
+      "aliases": [
+        "안산자락길",
+        "안산 자락길"
+      ],
+      "default": true,
+      "trailhead": "독립문역·연희동",
+      "lat": 37.57,
+      "lon": 126.95,
+      "control": null,
+      "hints": [
+        "자락길",
+        "봉수대"
+      ]
+    },
+    {
+      "id": "cheonggye",
+      "mountain": "청계산",
+      "name": "원터골 → 매봉",
+      "en": "CHEONGGYESAN",
+      "aliases": [
+        "원터골"
+      ],
+      "default": true,
+      "trailhead": "청계산입구역 원터골",
+      "lat": 37.45,
+      "lon": 127.06,
+      "control": null,
+      "hints": [
+        "매봉",
+        "옥녀봉"
+      ]
+    },
+    {
+      "id": "namsan",
+      "mountain": "남산",
+      "name": "남산 산책로",
+      "en": "NAMSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "명동역",
+      "lat": 37.56,
+      "lon": 126.99,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "gwanak",
+      "mountain": "관악산",
+      "name": "연주대",
+      "en": "GWANAKSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "과천향교",
+      "lat": 37.44,
+      "lon": 126.99,
+      "control": null,
+      "hints": [
+        "연주대"
+      ]
+    },
+    {
+      "id": "buram",
+      "mountain": "불암산",
+      "name": "상계동 → 화랑대역",
+      "en": "BURAMSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "상계동 나들이철쭉동산",
+      "lat": 37.66,
+      "lon": 127.08,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "geomdan",
+      "mountain": "검단산",
+      "name": "유길준묘 방향",
+      "en": "GEOMDANSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "하남검단산역",
+      "lat": 37.54,
+      "lon": 127.22,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "gwanggyo",
+      "mountain": "광교산",
+      "name": "형제봉·시루봉",
+      "en": "GWANGGYOSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "광교저수지 반딧불이화장실",
+      "lat": 37.3,
+      "lon": 127.03,
+      "control": null,
+      "hints": [
+        "형제봉",
+        "시루봉"
+      ]
+    },
+    {
+      "id": "mani",
+      "mountain": "마니산",
+      "name": "참성단 왕복",
+      "en": "MANISAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "마니산 상방리 매표소",
+      "lat": 37.63,
+      "lon": 126.45,
+      "control": null,
+      "hints": []
+    },
+    {
+      "id": "juwang-yongchu",
+      "mountain": "주왕산",
+      "name": "대전사 → 용추폭포",
+      "en": "JUWANGSAN YONGCHU FALLS",
+      "aliases": [],
+      "default": true,
+      "trailhead": "상의주차장",
+      "lat": 36.39,
+      "lon": 129.16,
+      "control": null,
+      "hints": [
+        "용추폭포",
+        "대전사"
+      ]
+    },
+    {
+      "id": "naejang-nature",
+      "mountain": "내장산",
+      "name": "자연관찰로",
+      "en": "NAEJANGSAN NATURE TRAIL",
+      "aliases": [],
+      "default": true,
+      "trailhead": "내장사 일주문",
+      "lat": 35.48,
+      "lon": 126.89,
+      "control": null,
+      "hints": [
+        "자연관찰로"
+      ]
+    },
+    {
+      "id": "gyeryong-donghaksa",
+      "mountain": "계룡산",
+      "name": "동학사 → 관음봉",
+      "en": "GYERYONGSAN DONGHAKSA",
+      "aliases": [],
+      "default": true,
+      "trailhead": "천정탐방지원센터·동학사",
+      "lat": 36.36,
+      "lon": 127.23,
+      "control": {
+        "source": "knps-entry",
+        "point": "동학사 지구 · 천정탐방지원센터",
+        "winter": [
+          "05:00",
+          "15:00"
+        ],
+        "summer": [
+          "04:00",
+          "17:00"
+        ],
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "winterLabel": "동절기(11~3월)",
+        "summerLabel": "하절기(4~10월)"
+      },
+      "hints": [
+        "동학사"
+      ]
+    },
+    {
+      "id": "geumryeon",
+      "mountain": "금련산",
+      "name": "금련산",
+      "en": "GEUMNYEONSAN",
+      "aliases": [],
+      "default": true,
+      "trailhead": "부산 금련산",
+      "lat": 35.16,
+      "lon": 129.1,
+      "control": null,
+      "hints": []
+    }
+  ]
+}

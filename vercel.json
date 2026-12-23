@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/index.mjs": { "includeFiles": "{public,catalog,lib}/**", "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__path=" },
+    { "source": "/:path*", "destination": "/api/index?__path=:path*" }
+  ]
+}
