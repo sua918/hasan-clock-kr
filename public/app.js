@@ -1,6 +1,6 @@
 // 브라우저 쪽 동작: 날짜·걸음·내 위치가 바뀌면 서버와 같은 계산(lib/plan.mjs)으로 카드를 다시 쓴다.
 // 위치는 거리 계산에만 쓰고 서버로 보내지 않는다. GenRank API는 서버만 부른다.
-import { cardKind, cardOrder, dateKo, distanceKm, fmtClock, formulaText, planCourse, timelineSvg, verdictText, windowText } from './plan.mjs';
+import { cardKind, cardOrder, dateKo, distanceKm, fmtClock, formulaText, planCourse, shareText, timelineSvg, verdictText, windowText } from './plan.mjs';
 
 const data = JSON.parse(document.getElementById('hc-data').textContent);
 const byId = new Map(data.courses.map((c) => [c.id, c]));
@@ -225,7 +225,7 @@ document.addEventListener('click', async (e) => {
   const plan = el._plan || planOf(c);
   if (btn.matches('[data-share]')) {
     const url = `${location.origin}/course/${encodeURIComponent(c.id)}${query()}`;
-    const text = `${c.name} ${dateKo(state.date)} ${plan.possible ? `늦어도 ${fmtClock(plan.deadline)} 출발` : '해 있는 동안 불가'} (일몰 ${fmtClock(plan.sunset)})`;
+    const text = shareText(c.name, state.date, plan);
     try {
       if (navigator.share) await navigator.share({ title: '하산 시계', text, url });
       else {

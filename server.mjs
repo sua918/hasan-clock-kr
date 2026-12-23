@@ -42,7 +42,8 @@ function readParams(url) {
   if (pick && pick !== url.searchParams.get('from')) date = pick;
   const valid = isDate(date) && date >= addDays(today, -1) && date <= addDays(today, 366);
   const pace = PACES[url.searchParams.get('pace')] ? url.searchParams.get('pace') : 'ai';
-  return { date: valid ? date : defaultDate(now), pace, now, badDate: Boolean(date) && !valid };
+  // dateFixed: 주소에 유효한 날짜가 명시됨. 공유 미리보기(og:image, og:url)에 그 날짜를 그대로 붙인다.
+  return { date: valid ? date : defaultDate(now), pace, now, badDate: Boolean(date) && !valid, dateFixed: valid };
 }
 
 const STATUS = { config: 503, not_found: 404, empty: 404, rate: 429, upstream: 502, timeout: 504, shape: 502 };
@@ -100,7 +101,7 @@ async function handle(req, res) {
   if (path === '/favicon.ico') return send(res, 301, '', 'text/plain', { location: '/favicon.svg' });
 
   const params = readParams(url);
-  const { date, pace, now } = params;
+  const { date, pace, now, dateFixed } = params;
   const retry = `${path}${url.search}`;
 
   if (path === '/sitemap.xml') {
@@ -135,7 +136,7 @@ async function handle(req, res) {
   if (path === '/') {
     try {
       const view = await loadView();
-      return send(res, 200, renderHome(view, planAll(view, date, pace), { date, pace, base, now }));
+      return send(res, 200, renderHome(view, planAll(view, date, pace), { date, pace, base, now, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);
     }
@@ -153,7 +154,7 @@ async function handle(req, res) {
       }
       const days = Array.from({ length: 7 }, (_, i) => addDays(date, i)).map((d) => ({ date: d, plan: planCourse(row.course, row.estimate, d, pace) }));
       const siblings = planned.rows.filter((r) => r.mountain === row.mountain && r.id !== row.id);
-      return send(res, 200, renderCourse(view, row, days, { date, pace, base, now, siblings }));
+      return send(res, 200, renderCourse(view, row, days, { date, pace, base, now, siblings, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);
     }
@@ -165,7 +166,7 @@ async function handle(req, res) {
       const view = await loadView();
       const rows = planAll(view, date, pace).rows.filter((r) => r.mountain === name);
       if (!rows.length) return send(res, 404, renderMessage({ kind: 'empty', title: '산을 찾지 못했습니다', heading: `${name || '이 산'}은 최근 ${view.weeks.length}주 AI 답의 코스 목록에 없습니다`, message: '첫 화면에서 이번 주 AI 답에 나온 산을 확인할 수 있습니다.', base }));
-      return send(res, 200, renderMountain(view, name, rows, { date, pace, base, now }));
+      return send(res, 200, renderMountain(view, name, rows, { date, pace, base, now, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);
     }
@@ -186,7 +187,7 @@ async function handle(req, res) {
   if (path === CATEGORY_PATH || path === '/category') {
     try {
       const view = await loadView();
-      return send(res, 200, renderCategory(view, planAll(view, date, pace), { base, date }));
+      return send(res, 200, renderCategory(view, planAll(view, date, pace), { base, date, pace, now, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);
     }
