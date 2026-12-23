@@ -44,8 +44,11 @@ test('정상 응답: 첫 화면·코스·검색 노출 파일', async (t) => {
   await t.test('사실 숫자는 API 응답에서 계산한다', async () => {
     const html = bodies.find(([p]) => p === '/')[2];
     const nums = [...html.matchAll(/<span class="n"[^>]*>(\d+)<small>\/(\d+)<\/small>/g)].map((m) => `${m[1]}/${m[2]}`);
-    // 입산 마감 시각을 적은 답 1/4, 일몰 언급 1/4, 해 있는 동안 불가 코스 1/2
-    assert.deepEqual(nums, ['1/4', '1/4', '1/2']);
+    // 휴대폰 첫 줄 큰 숫자(입산 마감 시각을 적은 답) 1/4, 사실 목록: 입산 마감 시각 1/4, 일몰 언급 1/4, 해 있는 동안 불가 코스 1/2
+    assert.deepEqual(nums, ['1/4', '1/4', '1/4', '1/2']);
+    assert.match(html, /<p class="topfact"><span class="n">1<small>\/4<\/small><\/span><span class="t"><b>국립공원 입산 마감 시각을 적은 AI 답<\/b>/);
+    assert.match(html, /<h1 class="lede"><span class="who">겨울 주말 아침, 집을 나서기 전에 여는 시계\.<\/span> AI가 말한 산행 시간과 오늘 일몰을 맞춰, 늦어도 몇 시에 출발해야 하는지 알려 줍니다\.<\/h1>/);
+    assert.match(html, /매주 새 측정 · 날짜·걸음을 바꾸면 일몰에 맞춰 다시 계산/);
     assert.match(html, /<span class="n">1<small>시간<\/small><\/span>/, '유일사 4시간과 5시간의 차이');
   });
 
@@ -199,6 +202,8 @@ test('카드 모양은 판정에 따라 다르다: 불가·빠듯함은 펼친 �
   const html = (await app.get('/?date=2026-12-26')).body.toString('utf8');
   const cards = [...html.matchAll(/<article class="course k-(no|tight|ok)" id="c-([a-z-]+)"[^>]*><details( open)?>/g)].map((m) => `${m[2]}:${m[1]}${m[3] ? ':open' : ''}`);
   assert.deepEqual(cards, ['seorak-gongryong:no:open', 'taebaek-yuilsa:ok']);
+  // 데스크톱 왼쪽 칸의 여유 있는 코스 목록이 첫 HTML에 글로 들어 있다
+  assert.match(html, /<section class="oklist"[^>]*><h2 id="ok-h">12월 26일\(토\) 여유 있는 코스 1곳<\/h2><ol><li><a href="#c-taebaek-yuilsa" data-open-card>태백산 유일사 → 천제단<\/a><span>늦어도 <b>\d\d:\d\d<\/b> 출발<\/span><\/li><\/ol>/);
   // 접힌 줄에도 판정·인용·GenRank 링크가 첫 HTML에 있다
   const ok = html.slice(html.indexOf('id="c-taebaek-yuilsa"'));
   assert.match(ok, /늦어도 <b>\d\d:\d\d<\/b> 출발/);

@@ -4,18 +4,21 @@
 
 **AI가 말한 산행 시간과 오늘 일몰을 맞춰, 늦어도 몇 시에 출발해야 하는지 알려 줍니다.**
 
-[🚀 빠른 시작](#-빠른-시작) · [🔌 API 경로](#-api-경로) · [🧭 사용법](#-사용법) · [📄 출처](#-라이선스와-출처)
+[🌐 바로 써보기](https://hasan-clock.vercel.app) · [🚀 빠른 시작](#-빠른-시작) · [🔌 API 경로](#-api-경로) · [🧭 사용법](#-사용법) · [📄 출처](#-라이선스와-출처)
 
+[![Live](https://img.shields.io/badge/live-hasan--clock.vercel.app-2ea44f?logo=vercel&logoColor=white)](https://hasan-clock.vercel.app)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=nodedotjs&logoColor=white)
 ![npm dependencies](https://img.shields.io/badge/npm%20dependencies-0-2ea44f)
 ![Data](https://img.shields.io/badge/data-GenRank.com%20API-1d2127)
 
-<img src="docs/assets/screenshot-mobile.png" alt="휴대폰 첫 화면: 한 줄 설명, 입산 마감 시각을 적은 AI 답 0개, 날짜 칩, 설악산 공룡능선 '해 있는 동안 불가' 판정과 계산식" width="300">
+<img src="docs/assets/screenshot-mobile.png" alt="휴대폰 첫 화면: 쓰는 순간을 말하는 한 줄, 한 줄 설명, 입산 마감 시각을 적은 AI 답 0/30, 날짜 칩, 설악산 공룡능선 '해 있는 동안 불가' 판정과 계산식" width="300">
 
 </div>
 
 ## 💡 소개
+
+겨울 주말 아침, AI에게 물어본 산행 코스를 들고 집을 나서기 전에 여는 출발 마감 시계입니다. 등산객이 출발 직전에 "이 코스를 지금 출발해도 해 지기 전에 내려올 수 있나"를 한 화면에서 확인합니다.
 
 GenRank.com은 매주 AI 서비스 6곳에 "등산하기 가장 좋은 산은?" 같은 질문을 하고 답 원문을 공개합니다. 답에는 "공룡능선 16시간 이상", "성판악 8~9시간" 같은 산행 시간이 나옵니다. 하산 시계는 이 시간을 들머리의 그날 일몰과 국립공원 입산 마감에 맞춰 **늦어도 몇 시에 출발해야 해 지기 전에 내려오는지** 계산합니다.
 
@@ -69,11 +72,11 @@ npm test                  # 가짜 GenRank API로 자동 확인(키 없이 실�
 
 ## 🧭 사용법
 
-1. 첫 화면을 열면 오늘(오후 2시 뒤에는 내일) 날짜로 이번 주 코스가 나옵니다. "해 있는 동안 불가"와 출발할 수 있는 시간이 2시간 미만인 코스는 펼친 큰 카드로, 여유 있는 코스는 "늦어도 ○○:○○ 출발" 한 줄 목록으로 보여 주고, 줄을 누르면 계산식과 AI 답 인용이 펼쳐집니다.
+1. 첫 화면을 열면 오늘(오후 2시 뒤에는 내일) 날짜로 이번 주 코스가 나옵니다. "해 있는 동안 불가"와 출발할 수 있는 시간이 2시간 미만인 코스는 펼친 큰 카드로, 여유 있는 코스는 "늦어도 ○○:○○ 출발" 한 줄 목록으로 보여 주고, 줄을 누르면 계산식과 AI 답 인용이 펼쳐집니다. 데스크톱에서는 왼쪽 칸에 여유 있는 코스 목록이 함께 나오고, 코스 이름을 누르면 오른쪽 카드가 펼쳐집니다.
 2. 날짜 칩(오늘·내일·이번 주말)이나 달력, 걸음을 바꾸면 판정, 계산식, 일조 막대, 카드 모양, 탭 제목이 함께 바뀝니다.
 3. 카드의 "출발 마감 알림"이나 "캘린더"로 마감 30분 전에 알림을 받습니다. "7일 마감표"는 코스 페이지로 이동합니다.
 
-<img src="docs/assets/screenshot-desktop.png" alt="데스크톱 첫 화면: 왼쪽에 설명·날짜·사실, 오른쪽에 코스 카드" width="720">
+<img src="docs/assets/screenshot-desktop.png" alt="데스크톱 첫 화면: 왼쪽에 설명·날짜·사실·여유 있는 코스 목록, 오른쪽에 판정 카드" width="720">
 
 ## 🔍 데이터 처리
 

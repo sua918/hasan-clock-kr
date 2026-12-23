@@ -78,6 +78,18 @@ function render() {
     document.querySelector('[data-fact-impossible-text]').innerHTML = `<b><span data-fact-date>${esc(dateKo(state.date))}</span> 해 있는 동안 못 끝내는 코스${imp.length ? `: ${imp.map(link).join(', ')}` : ' 없음'}</b><details><summary>근거 보기</summary><p>이번 주 답에 소요 시간이 나온 코스 ${current.length}곳을 들머리 좌표의 일출·일몰로 계산했습니다. 공식 입산 마감이 ‘일몰 − 소요 시간’보다 이른 코스는 ${ctl.length}곳입니다${ctl.length ? `: ${ctl.map(link).join(', ')}` : ''}.</p></details>`;
   }
   for (const el of document.querySelectorAll('[data-list-date]')) el.textContent = dateKo(state.date);
+  // 데스크톱 왼쪽 칸의 여유 있는 코스 목록(lib/render.mjs okListInner와 같은 형식)
+  const okBox = document.querySelector('[data-oklist]');
+  if (okBox) {
+    const ok = data.courses
+      .filter((c) => c.thisWeek)
+      .map((c) => ({ c, plan: planOf(c) }))
+      .filter((x) => cardKind(x.plan) === 'ok')
+      .sort((a, b) => cardOrder(a.plan) - cardOrder(b.plan));
+    okBox.innerHTML = `<h2 id="ok-h">${esc(dateKo(state.date))} 여유 있는 코스 ${ok.length}곳</h2><ol>${ok
+      .map((x) => `<li><a href="#c-${esc(x.c.id)}" data-open-card>${esc(x.c.name)}</a><span>늦어도 <b>${fmtClock(x.plan.deadline)}</b> 출발</span></li>`)
+      .join('')}</ol>`;
+  }
   document.title = titleText();
   const pick = form?.querySelector('.pick');
   if (pick) {
@@ -99,6 +111,18 @@ function titleText() {
   if (data.page === 'course') return `${c.name} ${day} ${verdict} · 하산 시계`;
   return `하산 시계 · ${day} ${c.name} ${verdict}`;
 }
+
+// 왼쪽 목록이나 사실의 코스 링크를 누르면 오른쪽 카드를 펼친다
+function openCard(hash) {
+  const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  const d = el?.matches('.course') && el.querySelector('details');
+  if (d) d.open = true;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#c-"]');
+  if (a) openCard(a.getAttribute('href'));
+});
+openCard(location.hash);
 
 // 펼친 큰 카드(불가·빠듯함)의 머리를 눌러도 접히지 않게 한다
 document.addEventListener('click', (e) => {

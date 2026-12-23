@@ -93,7 +93,8 @@ async function handle(req, res) {
 
   if (STATIC[path]) {
     const [file, type] = STATIC[path];
-    return send(res, 200, await readFile(new URL(file, import.meta.url)), type, { 'cache-control': 'public, max-age=300' });
+    // 화면 HTML과 스크립트가 함께 바뀌므로 브라우저가 매번 새 파일인지 확인하게 한다
+    return send(res, 200, await readFile(new URL(file, import.meta.url)), type, { 'cache-control': 'no-cache' });
   }
   if (path === '/robots.txt') return send(res, 200, `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`, 'text/plain; charset=utf-8', { 'cache-control': 'public, max-age=3600' });
   if (path === '/favicon.ico') return send(res, 301, '', 'text/plain', { location: '/favicon.svg' });
