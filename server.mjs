@@ -55,11 +55,11 @@ function failPage(res, err, base, retry) {
   if (!(err instanceof GenRankError)) throw err;
   const kind = KIND[err.code] || 'error';
   const heading = {
-    slow: 'GenRank.com 답을 아직 받지 못했습니다',
+    slow: 'GenRank.com AI 답변을 아직 받지 못했습니다',
     rate: 'GenRank API 호출 한도에 걸렸습니다',
     config: '서버에 GenRank API 키가 없습니다',
-    empty: 'GenRank.com에서 등산 답을 찾지 못했습니다',
-    error: 'GenRank.com 답을 불러오지 못했습니다',
+    empty: 'GenRank.com에서 등산 AI 답변을 찾지 못했습니다',
+    error: 'GenRank.com AI 답변을 불러오지 못했습니다',
   }[kind];
   const extra = err.code === 'rate' ? { 'retry-after': String(err.retryAfter || 60) } : {};
   return send(res, STATUS[err.code] || 502, renderMessage({ kind, title: heading, heading, message: err.message, retry, retryAfter: err.code === 'rate' ? err.retryAfter || 60 : null, base }), undefined, extra);
@@ -68,7 +68,7 @@ function failPage(res, err, base, retry) {
 async function loadView() {
   const snap = await getSnapshot();
   const view = buildView(snap);
-  if (!view.answers.length) throw new GenRankError('empty', `GenRank.com의 ‘산 및 등산로’ 질문 ${snap.questions.length}개에 저장된 AI 답이 없습니다.`);
+  if (!view.answers.length) throw new GenRankError('empty', `GenRank.com의 ‘산 및 등산로’ 질문 ${snap.questions.length}개에 저장된 AI 답변이 없습니다.`);
   return view;
 }
 
@@ -164,7 +164,7 @@ async function handle(req, res) {
       const row = planned.rows.find((r) => r.id === id);
       if (!row) {
         const known = catalog.courses.find((c) => c.id === id);
-        return send(res, 404, renderMessage({ kind: 'empty', title: '코스를 찾지 못했습니다', heading: known ? `${known.mountain} ${known.name}은 최근 ${view.weeks.length}주 AI 답에 나오지 않았습니다` : '없는 코스 주소입니다', message: '첫 화면에서 이번 주 AI 답에 나온 코스를 확인할 수 있습니다.', base }));
+        return send(res, 404, renderMessage({ kind: 'empty', title: '코스를 찾지 못했습니다', heading: known ? `${known.mountain} ${known.name}은 최근 ${view.weeks.length}주 AI 답변에 나오지 않았습니다` : '없는 코스 주소입니다', message: '첫 화면에서 이번 주 AI 답변에 나온 코스를 확인할 수 있습니다.', base }));
       }
       const days = Array.from({ length: 7 }, (_, i) => addDays(date, i)).map((d) => ({ date: d, plan: planCourse(row.course, row.estimate, d, pace) }));
       const siblings = planned.rows.filter((r) => r.mountain === row.mountain && r.id !== row.id);
@@ -179,7 +179,7 @@ async function handle(req, res) {
     try {
       const view = await loadView();
       const rows = planAll(view, date, pace).rows.filter((r) => r.mountain === name);
-      if (!rows.length) return send(res, 404, renderMessage({ kind: 'empty', title: '산을 찾지 못했습니다', heading: `${name || '이 산'}은 최근 ${view.weeks.length}주 AI 답의 코스 목록에 없습니다`, message: '첫 화면에서 이번 주 AI 답에 나온 산을 확인할 수 있습니다.', base }));
+      if (!rows.length) return send(res, 404, renderMessage({ kind: 'empty', title: '산을 찾지 못했습니다', heading: `${name || '이 산'}은 최근 ${view.weeks.length}주 AI 답변의 코스 목록에 없습니다`, message: '첫 화면에서 이번 주 AI 답변에 나온 산을 확인할 수 있습니다.', base }));
       return send(res, 200, renderMountain(view, name, rows, { date, pace, base, now, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);

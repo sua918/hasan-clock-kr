@@ -47,14 +47,14 @@ test('정상 응답: 첫 화면·코스·검색 노출 파일', async (t) => {
     // 사실 목록: 입산 마감 시각 1/4, 일몰 언급 1/4, 해 있는 동안 불가 코스 1/2, 답에 따라 출발 마감이 1시간 이상 갈리는 코스 1/1
     assert.deepEqual(nums, ['1/4', '1/4', '1/2', '1/1']);
     // 첫 화면 위쪽 발견: 유일사를 ChatGPT는 4시간, Claude는 5시간으로 답함 → 짧은 답대로 나서면 해 지고 1시간 뒤 하산
-    assert.match(html, /<section class="topfact" aria-labelledby="find-h" data-find><span class="n">1<small>시간<\/small><\/span><span class="t"><b id="find-h">같은 코스를 짧게 말한 AI 답대로 나서면 해 지고 더 걷는 시간<\/b>/);
-    assert.match(html, /<a href="#c-taebaek-yuilsa">태백산 유일사 → 천제단<\/a> · 짧은 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountains-hiking-ko">ChatGPT 12\/20 답\(4시간\)<\/a> · 긴 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountain-trails-beginners-ko">Claude 12\/20 답\(5시간\)<\/a>/);
-    assert.match(html, /왕복 시간 답이 둘 이상인 코스 1곳 중 1곳은 답에 따라 출발 마감이 1시간 이상 갈립니다 · <a class="go" href="\/findings">/);
+    assert.match(html, /<section class="topfact" aria-labelledby="find-h" data-find><span class="n">1<small>시간<\/small><\/span><span class="t"><b id="find-h">AI가 짧게 말한 시간대로 나서면 해 지고 더 걷는 시간<\/b>/);
+    assert.match(html, /<a href="#c-taebaek-yuilsa">태백산 유일사 → 천제단<\/a> · 짧게 말한 AI 답변 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountains-hiking-ko">ChatGPT 12\/20 답변\(4시간\)<\/a> · 길게 말한 AI 답변 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountain-trails-beginners-ko">Claude 12\/20 답변\(5시간\)<\/a>/);
+    assert.match(html, /AI가 왕복 시간을 두 번 이상 말한 코스 1곳 중 1곳은 어느 AI 답변을 믿느냐에 따라 출발 마감이 1시간 이상 달라집니다 · <a class="go" href="\/findings">/);
     // 다시 올 이유: 답이 바뀐 코스와 다음 측정일
-    assert.match(html, /<p class="changes"><b>12월 20일 측정에서 답이 바뀐 코스 없음<\/b> · 다음 측정 12월 27일\(일\)<\/p>/);
+    assert.match(html, /<p class="changes"><b>12월 20일 측정에서 AI가 말한 시간이 지난주와 달라진 코스 없음<\/b> · 다음 측정 12월 27일\(일\)<\/p>/);
     // 코스 카드: 답에 따라 갈리는 출발 마감
     const card = html.slice(html.indexOf('id="c-taebaek-yuilsa"'));
-    assert.match(card, /<p class="gapline" data-g><b>답에 따라 출발 마감 \d\d:\d\d~\d\d:\d\d<\/b> · ChatGPT 12\/20 답\(4시간\)대로 \d\d:\d\d에 나서면 Claude 12\/20 답\(5시간\) 기준 해 지고 <b class="late">1시간<\/b> 뒤 하산<\/p>/);
+    assert.match(card, /<p class="gapline" data-g><b>AI 답변에 따라 출발 마감 \d\d:\d\d~\d\d:\d\d<\/b> · ChatGPT 12\/20 답변\(4시간\)대로 \d\d:\d\d에 나서면 Claude 12\/20 답변\(5시간\) 기준 해 지고 <b class="late">1시간<\/b> 뒤 하산<\/p>/);
     assert.match(html, /<h1 class="lede"><span class="who">겨울 주말 아침, 집을 나서기 전에 여는 시계\.<\/span> AI가 말한 산행 시간과 오늘 일몰을 맞춰, 늦어도 몇 시에 출발해야 하는지 알려 줍니다\.<\/h1>/);
   });
 
@@ -124,7 +124,7 @@ async function failing(mode, env = {}) {
 test('느린 응답: 504와 다시 시도 안내', async () => {
   const r = await failing('slow', { GENRANK_TIMEOUT_MS: '300' });
   assert.equal(r.status, 504);
-  assert.match(r.html, /GenRank\.com 답을 아직 받지 못했습니다/);
+  assert.match(r.html, /GenRank\.com AI 답변을 아직 받지 못했습니다/);
   assert.match(r.html, /0\.3초 안에 응답하지 않았습니다/);
   assert.ok(!r.html.includes(KEY));
 });
@@ -147,7 +147,7 @@ test('API 오류: 502', async () => {
 test('빈 결과: 완료된 측정 주가 없을 때 안내', async () => {
   const r = await failing('empty');
   assert.equal(r.status, 404);
-  assert.match(r.html, /GenRank\.com에서 등산 답을 찾지 못했습니다/);
+  assert.match(r.html, /GenRank\.com에서 등산 AI 답변을 찾지 못했습니다/);
 });
 
 test('키가 없으면 503과 설정 안내', async () => {
@@ -233,16 +233,16 @@ test('발견 페이지: 답마다 갈린 코스 표, 근거 인용, GenRank 링�
   const r = await app.get('/findings?date=2026-12-26');
   assert.equal(r.status, 200);
   const html = r.body.toString('utf8');
-  assert.match(html, /<title>AI 답에 따라 출발 마감이 1시간 이상 갈리는 코스 1곳 · 태백산 유일사 → 천제단 1시간 · 하산 시계<\/title>/);
-  assert.match(meta(html, 'name', 'description'), /왕복 소요 시간이 둘 이상 나온 코스 1곳 중 1곳은 답에 따라 12월 26일\(토\) 출발 마감이 1시간 이상 갈립니다/);
+  assert.match(html, /<title>AI 답변에 따라 출발 마감이 1시간 이상 달라지는 코스 1곳 · 태백산 유일사 → 천제단 1시간 · 하산 시계<\/title>/);
+  assert.match(meta(html, 'name', 'description'), /AI가 왕복 시간을 두 번 이상 말한 코스 1곳 중 1곳은 어느 AI 답변을 믿느냐에 따라 12월 26일\(토\) 출발 마감이 1시간 이상 달라집니다/);
   assert.match(meta(html, 'property', 'og:image'), /\/og\/findings\.png\?date=2026-12-26$/);
-  assert.match(html, /<h1>같은 코스, AI 답에 따라 갈리는 출발 마감<\/h1>/);
+  assert.match(html, /<h1>같은 코스, AI 답변에 따라 갈리는 출발 마감<\/h1>/);
   // 근거: 두 답의 원문 인용, GenRank.com 질문 페이지, 측정 주
   assert.match(html, /태백산 유일사 코스는 왕복 약 4시간 걸립니다/);
   assert.match(html, /태백산 유일사 코스는 왕복 5시간 정도 잡으세요/);
-  assert.match(html, /<table class="find">.*태백산 유일사 → 천제단.*ChatGPT 12\/20 답\(4시간\).*Claude 12\/20 답\(5시간\).*해 지고 1시간 뒤 하산/s);
+  assert.match(html, /<table class="find">.*태백산 유일사 → 천제단.*ChatGPT 12\/20 답변\(4시간\).*Claude 12\/20 답변\(5시간\).*해 지고 1시간 뒤 하산/s);
   assert.match(html, /12\/20 주 측정/);
-  assert.match(html, /id="changes">12월 20일 측정에서 답이 바뀐 코스 0곳 · 다음 측정 12월 27일\(일\)/);
+  assert.match(html, /id="changes">12월 20일 측정에서 AI가 말한 시간이 지난주와 달라진 코스 0곳 · 다음 측정 12월 27일\(일\)/);
   // 스크립트가 없는 페이지라 거리 정렬 버튼을 싣지 않는다
   assert.ok(!html.includes('data-locate'), '발견 페이지에 가까운 순 버튼이 없다');
   // 코스 카드가 없는 페이지라 사실 목록의 코스 링크는 코스 페이지로 보내고, 자기 자신 링크는 싣지 않는다
@@ -253,7 +253,7 @@ test('발견 페이지: 답마다 갈린 코스 표, 근거 인용, GenRank 링�
   assert.match(kept, /출발 마감은 12월 27일\(일\)\(/);
   // 걸음을 바꿔도 위쪽 숫자와 사실 목록 숫자가 같다
   const slow = (await app.get('/?date=2026-12-26&pace=slower')).body.toString('utf8');
-  const top = slow.match(/왕복 시간 답이 둘 이상인 코스 (\d+)곳 중 (\d+)곳/);
+  const top = slow.match(/AI가 왕복 시간을 두 번 이상 말한 코스 (\d+)곳 중 (\d+)곳/);
   const fact = slow.match(/data-fact-split>(\d+)<small>\/(\d+)<\/small>/);
   assert.deepEqual([fact[2], fact[1]], [top[1], top[2]]);
 });

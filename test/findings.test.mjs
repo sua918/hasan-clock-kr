@@ -1,7 +1,7 @@
 // 답마다 갈린 소요 시간, 그 차이로 생기는 출발 마감 차이, 측정 사이에 바뀐 답 계산.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerChanges, answerSpread, gapPlan, gapText, headlineFinding, headlineHtml, multiAnswerCount, nextWeek, spreadRows } from '../lib/findings.mjs';
+import { answerChanges, answerSpread, KM_MAX_RATIO, gapPlan, gapText, headlineFinding, headlineHtml, multiAnswerCount, nextWeek, spreadRows } from '../lib/findings.mjs';
 import { planCourse } from '../lib/plan.mjs';
 
 // 들머리 좌표와 입산 통제가 없는 코스(일몰로만 계산)
@@ -29,6 +29,23 @@ test('answerSpread·multiAnswerCount: 편도·구간·여러 산 문장의 답�
   assert.equal(multiAnswerCount([{ latest: [claim(300, 'A')], older: [claim(180, 'B', undefined, { oneWay: true })] }]), 0, '왕복 답이 하나뿐인 코스는 분모에 넣지 않는다');
 });
 
+test('answerSpread·multiAnswerCount·answerChanges: 두 답의 거리(km)가 30% 넘게 다르면 다른 구간으로 보고 비교하지 않는다', () => {
+  assert.equal(KM_MAX_RATIO, 1.3);
+  // 북한산 둘레길 3.5km 1~1.5시간 / 5.2km 2시간 30분
+  assert.equal(answerSpread([claim(90, 'A', undefined, { km: 3.5 }), claim(150, 'B', undefined, { km: 5.2 })]), null);
+  assert.equal(multiAnswerCount([{ latest: [claim(90, 'A', undefined, { km: 3.5 }), claim(150, 'B', undefined, { km: 5.2 })], older: [] }]), 0);
+  // 선자령 10km / 11km, 한쪽만 거리를 적은 답은 비교한다
+  assert.equal(answerSpread([claim(240, 'A', undefined, { km: 10 }), claim(300, 'B', undefined, { km: 11 })]).gap, 60);
+  assert.equal(answerSpread([claim(180, 'A', undefined, { km: 5.6 }), claim(240, 'B')]).gap, 60);
+  const courses = [{ id: 'a', mountain: '가산', course: { ...COURSE, name: '가' }, latest: [claim(150, 'A', '2026-12-20', { km: 5.2 })], older: [claim(90, 'A', '2026-12-13', { km: 3.5 })] }];
+  assert.deepEqual(answerChanges(courses, ['2026-12-20', '2026-12-13'], '2026-12-26'), []);
+});
+
+test('answerSpread: 다른 길을 말한 답·코스 지명이 없는 답은 뺀다', () => {
+  assert.equal(answerSpread([claim(240, 'A'), claim(180, 'B', undefined, { other: true })]), null);
+  assert.equal(answerSpread([claim(240, 'A'), claim(120, 'B', undefined, { named: false })]), null);
+});
+
 test('gapPlan: 짧은 답대로 나서면 긴 답 기준 해 지고 (긴 답 − 짧은 답)만큼 더 걷는다', () => {
   const s = answerSpread([claim(240, '짧은 AI'), claim(360, '긴 AI')]);
   const g = gapPlan(COURSE, s, '2026-12-26');
@@ -37,7 +54,7 @@ test('gapPlan: 짧은 답대로 나서면 긴 답 기준 해 지고 (긴 답 −
   assert.equal(g.longPlan.deadline, sun - 360);
   assert.equal(g.late, 120);
   assert.equal(g.deadlineGap, 120);
-  assert.match(gapText(g), /^<b>답에 따라 출발 마감 \d\d:\d\d~\d\d:\d\d<\/b> · 짧은 AI 12\/20 답\(4시간\)대로 \d\d:\d\d에 나서면 긴 AI 12\/20 답\(6시간\) 기준 해 지고 <b class="late">2시간<\/b> 뒤 하산$/);
+  assert.match(gapText(g), /^<b>AI 답변에 따라 출발 마감 \d\d:\d\d~\d\d:\d\d<\/b> · 짧은 AI 12\/20 답변\(4시간\)대로 \d\d:\d\d에 나서면 긴 AI 12\/20 답변\(6시간\) 기준 해 지고 <b class="late">2시간<\/b> 뒤 하산$/);
 });
 
 test('gapPlan: 공식 입산 마감이 더 이르면 차이가 줄고, 둘 다 해 있는 동안 불가면 문장을 쓰지 않는다', () => {
@@ -70,8 +87,8 @@ test('spreadRows·headlineFinding: 더 걷는 시간이 긴 코스가 첫 발견
   assert.equal(head.over60, 2);
   const html = headlineHtml(head);
   assert.match(html, /^<span class="n">2<small>시간<\/small><\/span>/);
-  assert.match(html, /<a href="#c-b">나산 나 코스<\/a> · 짧은 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/q">A 12\/20 답\(4시간\)<\/a> · 긴 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/q">A 12\/13 답\(6시간\)<\/a>/);
-  assert.match(html, /코스 3곳 중 2곳은 답에 따라 출발 마감이 1시간 이상 갈립니다/);
+  assert.match(html, /<a href="#c-b">나산 나 코스<\/a> · 짧게 말한 AI 답변 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/q">A 12\/20 답변\(4시간\)<\/a> · 길게 말한 AI 답변 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/q">A 12\/13 답변\(6시간\)<\/a>/);
+  assert.match(html, /AI가 왕복 시간을 두 번 이상 말한 코스 3곳 중 2곳은 어느 AI 답변을 믿느냐에 따라 출발 마감이 1시간 이상 달라집니다/);
   assert.equal(headlineFinding([]), null);
 });
 

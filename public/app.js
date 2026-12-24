@@ -78,7 +78,7 @@ function render() {
     const ctl = current.filter((x) => x.plan.possible && x.plan.limitedBy === 'control');
     const link = (x) => `<a href="#c-${esc(x.c.id)}">${esc(x.c.name)}</a>`;
     n.innerHTML = `${imp.length}<small>/${current.length}</small>`;
-    document.querySelector('[data-fact-impossible-text]').innerHTML = `<b><span data-fact-date>${esc(dateKo(state.date))}</span> 해 있는 동안 못 끝내는 코스${imp.length ? `: ${imp.map(link).join(', ')}` : ' 없음'}</b><details><summary>근거 보기</summary><p>이번 주 답에 소요 시간이 나온 코스 ${current.length}곳을 들머리 좌표의 일출·일몰로 계산했습니다. 공식 입산 마감이 ‘일몰 − 소요 시간’보다 이른 코스는 ${ctl.length}곳입니다${ctl.length ? `: ${ctl.map(link).join(', ')}` : ''}.</p></details>`;
+    document.querySelector('[data-fact-impossible-text]').innerHTML = `<b><span data-fact-date>${esc(dateKo(state.date))}</span> 해 있는 동안 못 끝내는 코스${imp.length ? `: ${imp.map(link).join(', ')}` : ' 없음'}</b><details><summary>근거 보기</summary><p>이번 주 AI 답변에 소요 시간이 나온 코스 ${current.length}곳을 들머리 좌표의 일출·일몰로 계산했습니다. 공식 입산 마감이 ‘일몰 − 소요 시간’보다 이른 코스는 ${ctl.length}곳입니다${ctl.length ? `: ${ctl.map(link).join(', ')}` : ''}.</p></details>`;
   }
   for (const el of document.querySelectorAll('[data-list-date]')) el.textContent = dateKo(state.date);
   // 첫 화면 위쪽 발견(lib/findings.mjs headlineHtml, 서버와 같은 문장)

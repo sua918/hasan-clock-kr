@@ -44,13 +44,13 @@ test('발견 숫자: 첫 화면·발견 페이지·설명문·공유 그림이 �
   const find = renderFindings(view, planAll(view, DATE, 'ai'), opts);
   const og = findingsOgText(head, view.weeks, view.latestWeek, DATE);
 
-  assert.ok(home.includes(`왕복 시간 답이 둘 이상인 코스 ${head.total}곳 중 ${head.over60}곳`), '첫 화면 위쪽');
+  assert.ok(home.includes(`AI가 왕복 시간을 두 번 이상 말한 코스 ${head.total}곳 중 ${head.over60}곳`), '첫 화면 위쪽');
   assert.ok(home.includes(`data-fact-split>${head.over60}<small>/${head.total}</small>`), '첫 화면 사실 목록');
-  assert.ok(home.includes(`답이 바뀐 코스 ${changes.length}곳`), '첫 화면 바뀐 답');
-  assert.ok(find.includes(`<span class="big">${head.over60}</span>곳: 왕복 소요 시간이 둘 이상 나온 코스 ${head.total}곳`), '발견 페이지 본문');
-  assert.ok(find.includes(`왕복 소요 시간이 둘 이상 나온 코스 ${head.total}곳 중 ${head.over60}곳은`), '발견 페이지 설명문');
-  assert.ok(find.includes(`<title>AI 답에 따라 출발 마감이 1시간 이상 갈리는 코스 ${head.over60}곳 · ${head.name} ${fmtDur(head.late)} · 하산 시계</title>`), '발견 페이지 제목');
-  assert.ok(find.includes(`답이 바뀐 코스 ${changes.length}곳`), '발견 페이지 바뀐 답');
+  assert.ok(home.includes(`AI가 말한 시간이 지난주와 달라진 코스 ${changes.length}곳`), '첫 화면 바뀐 답');
+  assert.ok(find.includes(`<span class="big">${head.over60}</span>곳: AI가 왕복 시간을 두 번 이상 말한 코스 ${head.total}곳`), '발견 페이지 본문');
+  assert.ok(find.includes(`AI가 왕복 시간을 두 번 이상 말한 코스 ${head.total}곳 중 ${head.over60}곳은`), '발견 페이지 설명문');
+  assert.ok(find.includes(`<title>AI 답변에 따라 출발 마감이 1시간 이상 달라지는 코스 ${head.over60}곳 · ${head.name} ${fmtDur(head.late)} · 하산 시계</title>`), '발견 페이지 제목');
+  assert.ok(find.includes(`AI가 말한 시간이 지난주와 달라진 코스 ${changes.length}곳`), '발견 페이지 바뀐 답');
   assert.equal(og.lines[0], `${head.over60} OF ${countEn(head.total, 'TRAIL')}: START TIME SPLITS 1H+`);
   assert.equal(og.big, `+${Math.floor(head.late / 60)}:${String(head.late % 60).padStart(2, '0')} AFTER DARK`);
 });

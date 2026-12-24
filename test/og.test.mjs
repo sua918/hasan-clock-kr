@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { MODEL_NAMES } from '../lib/build.mjs';
-import { FONT, OG_TEXT } from '../lib/og.mjs';
+import { FONT, OG_TEXT, TEXT_MAX_W, fitText, renderOgPng, renderOgText, textWidth } from '../lib/og.mjs';
 import { dateKo, planCourse, shareText } from '../lib/plan.mjs';
 import { startApp, startMock } from './helpers.mjs';
 
@@ -142,6 +142,42 @@ test('산·첫 화면·카테고리 페이지도 og:image·og:url에 날짜·걸
   const px = decodePng((await app.get(meta(mountain, 'property', 'og:image').slice(BASE.length))).body);
   const clock = readText(px, OG_TEXT.deadline, 5);
   assert.ok(meta(mountain, 'property', 'og:description').includes(`유일사 → 천제단 늦어도 ${clock} 출발`), '산 페이지 설명과 그림 시각');
+});
+
+// 좌우 여백(70px) 밖에 글자 칸이 있는지: 맨 위 막대(14px) 아래에서 바탕색이 아닌 칸을 센다
+function marginInk(px) {
+  const paper = px(0, 629).join();
+  let ink = 0;
+  for (let y = 15; y < 630; y++) for (const x of [...Array(69).keys()].map((i) => 1131 + i)) if (px(x, y).join() !== paper) ink += 1;
+  return ink;
+}
+
+test('og 그림 6종(첫 화면·발견·질문·코스·산·카테고리)의 글자 줄이 캔버스 폭 안에 들어간다', async (t) => {
+  const app = await setup(t);
+  const pages = ['/', '/findings?date=2026-12-26', '/question/mountains-hiking-ko', '/course/taebaek-yuilsa?date=2026-12-26&pace=slow', `/mountain/${encodeURIComponent('태백산')}`, '/category/places-travel-mountains'];
+  for (const p of pages) {
+    const html = (await app.get(p)).body.toString('utf8');
+    const image = meta(html, 'property', 'og:image');
+    const r = await app.get(image.slice(BASE.length));
+    assert.equal(r.headers.get('content-type'), 'image/png', image);
+    assert.equal(marginInk(decodePng(r.body)), 0, `${p} → ${image}: 오른쪽 여백에 글자가 넘쳤다`);
+  }
+  // 첫 화면 그림의 'N TRAILS FROM AI ANSWERS  WEEK 2026-12-20' 줄은 배율을 줄여 다 읽힌다
+  const home = decodePng((await app.get('/og/home.png')).body);
+  const line = '2 TRAILS FROM AI ANSWERS  WEEK 2026-12-20';
+  assert.equal(readText(home, { x: 70, y: 250, s: fitText(line, 5).s }, line.length), line);
+});
+
+test('fitText: 긴 줄은 배율을 줄이고, 최소 배율로도 넘치면 자른다. 그린 그림에도 넘친 글자가 없다', () => {
+  const home = fitText('16 TRAILS FROM AI ANSWERS  WEEK 2026-12-20', 5);
+  assert.equal(home.s, 4);
+  assert.ok(textWidth(home.text, home.s) <= TEXT_MAX_W);
+  const long = fitText('X'.repeat(80), 6);
+  assert.equal(long.s, 3);
+  assert.ok(textWidth(long.text, long.s) <= TEXT_MAX_W && long.text.length < 80);
+  const wide = 'SEORAKSAN OSAEK DAECHEONGBONG LONG NAME';
+  assert.equal(marginInk(decodePng(renderOgPng({ name: wide, date: '2026-12-26', facts: `${'9'.repeat(3)} TRAILS FROM AI ANSWERS  WEEK 2026-12-20 EXTRA` }))), 0);
+  assert.equal(marginInk(decodePng(renderOgText({ title: wide, big: '+12:34 AFTER DARK AND MORE', lines: ['12 OF 34 TRAILS: START TIME SPLITS 1H+ AND MORE TEXT', wide, 'WEEKS 2026-11-29 TO 2026-12-20'] }))), 0);
 });
 
 test('AI 서비스 이름 바로 뒤에 조사가 붙지 않는다', async (t) => {
