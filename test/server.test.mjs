@@ -1,4 +1,4 @@
-// SSR 화면·메타·오류 화면·키 비노출. 가짜 GenRank API를 띄우고 앱 서버를 별도 프로세스로 실행한다.
+// SSR 화면·메타·오류 화면·키 비노출. 테스트용 mock GenRank API를 띄우고 앱 서버를 별도 프로세스로 실행한다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';

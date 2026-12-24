@@ -1,4 +1,4 @@
-// 테스트용 가짜 GenRank API와 앱 서버 실행 도우미. 답 원문은 테스트를 위해 지어낸 문장이다.
+// 테스트용 mock GenRank API와 앱 서버 실행 도우미. 응답 문장은 테스트용 고정 데이터다.
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';

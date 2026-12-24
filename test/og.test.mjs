@@ -182,7 +182,7 @@ test('fitText: 긴 줄은 배율을 줄이고, 최소 배율로도 넘치면 자
 
 test('AI 서비스 이름 바로 뒤에 조사가 붙지 않는다', async (t) => {
   const app = await setup(t);
-  // 화면에 쓰는 영문 AI 서비스 이름 전부(가짜 API 답에는 Claude, ChatGPT가 나온다)
+  // 화면에 쓰는 영문 AI 서비스 이름 전부(mock API 응답에는 Claude, ChatGPT가 나온다)
   const names = MODEL_NAMES.map(([, n]) => n).filter((n) => /[A-Za-z]$/.test(n));
   const attached = new RegExp(`(${names.join('|')})[가-힣]`);
   const paths = ['/', '/?pace=slower', '/category/places-travel-mountains', `/mountain/${encodeURIComponent('태백산')}`, `/mountain/${encodeURIComponent('설악산')}`, '/question/mountains-hiking-ko', '/question/mountain-trails-beginners-ko'];

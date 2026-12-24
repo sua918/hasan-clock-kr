@@ -16,23 +16,23 @@
 
 겨울 주말 아침, AI에게 물어본 코스를 들고 집을 나서기 전에 여는 출발 마감 시계입니다. GenRank.com이 매주 AI 서비스 6곳에 묻는 등산 질문 5개의 AI 답변 원문에서 "선자령 4~5시간" 같은 산행 시간을 뽑아, 들머리의 그날 일몰과 국립공원 입산 마감에 맞춰 **늦어도 몇 시에 출발해야 해 지기 전에 내려오는지** 계산합니다.
 
-같은 코스를 AI가 답변마다 다르게 말합니다. 하산 시계는 저장한 4주 AI 답변에서 코스마다 AI가 가장 짧게 말한 시간과 가장 길게 말한 시간을 찾아, **짧게 말한 시간대로 나서면 길게 말한 시간 기준 해 지고 몇 분 뒤 내려오는지** 카드마다 보여 줍니다. 비교에는 그 코스를 가리키는 왕복 시간만 씁니다. 12월 20일 측정까지 4주 AI 답변에서는 AI가 왕복 시간을 두 번 이상 말한 코스 13곳 중 6곳의 출발 마감이 1시간 이상 달라졌고, 선자령은 네이버 AI탭이 같은 주에 3시간 30분~4시간과 5시간~6시간으로 답해 2시간 차이가 났습니다([전체 표](https://hasan-clock.vercel.app/findings)). 매주 일요일 새 측정이 오면 AI가 말한 시간이 지난주와 달라진 코스와 출발 마감 변화를 첫 화면에 적습니다.
+같은 코스를 AI가 답변마다 다르게 말합니다. 하산 시계는 저장한 4주 AI 답변에서 코스마다 AI가 가장 짧게 말한 시간과 가장 길게 말한 시간을 찾아, **짧게 말한 시간대로 나서면 길게 말한 시간 기준 해 지고 몇 분 뒤 내려오는지** 카드마다 보여 줍니다. 비교에는 그 코스를 가리키는 왕복 시간만 씁니다. 12월 20일 측정까지 4주 AI 답변에서는 AI가 왕복 시간을 두 번 이상 말한 코스 14곳 중 7곳의 출발 마감이 1시간 이상 달라졌고, 선자령은 네이버 AI탭이 같은 주에 3시간 30분~4시간과 5시간~6시간으로 답해 2시간 차이가 났습니다([전체 표](https://hasan-clock.vercel.app/findings)). 매주 일요일 새 측정이 오면 AI가 말한 시간이 지난주와 달라진 코스와 출발 마감 변화를 첫 화면에 적습니다.
 
 ## 🚀 빠른 시작
 
 ```bash
 cp .env.example .env      # GENRANK_API_KEY 값을 채웁니다
 npm start                 # http://localhost:3030
-npm test                  # 가짜 GenRank API로 자동 확인(키 없이 실행)
+npm test                  # 테스트용 mock 서버로 자동 확인(API 키 없이 실행)
 ```
 
 Node.js 24가 필요하고 설치할 npm 의존성은 없습니다. 서버가 부르는 GenRank.com API(`https://www.genrank.com/api/v2`, `language=ko`, 키는 서버에서만 `Authorization: Bearer`)는 `GET /runs?weeks=4`(완료된 측정 주, 15분 간격), `GET /categories/places-travel-mountains/questions?limit=50`(질문 목록), `GET /questions/results?slugs=…`(최신 주 AI 답변 원문), `GET /questions/{slug}/results?week=…`(지난 3주 AI 답변)입니다. 측정 주마다 한 번 받아 저장하고 다시 씁니다.
 
-| 대표 주소 | og:title 예(12월 20일 측정, 12월 24일 기준) |
+| 대표 주소 | og:title 예(12월 20일 측정, 12월 26일 기준) |
 | --- | --- |
-| [`/`](https://hasan-clock.vercel.app/) | 하산 시계 · 12월 24일(목) 설악산 공룡능선 해 있는 동안 불가 |
-| [`/findings`](https://hasan-clock.vercel.app/findings) | AI 답변에 따라 출발 마감이 1시간 이상 달라지는 코스 6곳 · 선자령 대관령 순환 2시간 · 하산 시계 |
-| [`/course/seonjaryeong`](https://hasan-clock.vercel.app/course/seonjaryeong) | 선자령 대관령 순환 12월 24일(목) 늦어도 12:11 출발 · 하산 시계 |
+| [`/`](https://hasan-clock.vercel.app/) | 하산 시계 · 12월 26일(토) 설악산 공룡능선 해 있는 동안 불가 |
+| [`/findings`](https://hasan-clock.vercel.app/findings) | AI 답변에 따라 출발 마감이 1시간 이상 달라지는 코스 7곳 · 선자령 대관령 순환 2시간 · 하산 시계 |
+| [`/course/seonjaryeong`](https://hasan-clock.vercel.app/course/seonjaryeong) | 선자령 대관령 순환 12월 26일(토) 늦어도 12:12 출발 · 하산 시계 |
 
 ## 🎨 화면 설계
 
