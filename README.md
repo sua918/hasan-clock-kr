@@ -4,30 +4,21 @@
 
 **AI가 말한 산행 시간과 오늘 일몰을 맞춰, 늦어도 몇 시에 출발해야 하는지 알려 줍니다.**
 
-[🌐 바로 써보기](https://hasan-clock.vercel.app) · [🚀 빠른 시작](#-빠른-시작) · [🔌 API 경로](#-api-경로) · [🧭 사용법](#-사용법) · [📄 출처](#-라이선스와-출처)
+[🌐 바로 써보기](https://hasan-clock.vercel.app) · [🔎 답마다 갈리는 출발 마감](https://hasan-clock.vercel.app/findings) · [🚀 빠른 시작](#-빠른-시작) · [🎨 화면 설계](#-화면-설계) · [📄 출처](#-라이선스와-출처)
 
-[![Live](https://img.shields.io/badge/live-hasan--clock.vercel.app-2ea44f?logo=vercel&logoColor=white)](https://hasan-clock.vercel.app)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=nodedotjs&logoColor=white)
-![npm dependencies](https://img.shields.io/badge/npm%20dependencies-0-2ea44f)
-![Data](https://img.shields.io/badge/data-GenRank.com%20API-1d2127)
+![License](https://img.shields.io/badge/license-MIT-blue) ![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=nodedotjs&logoColor=white) ![npm dependencies](https://img.shields.io/badge/npm%20dependencies-0-2ea44f) ![Data](https://img.shields.io/badge/data-GenRank.com%20API-1d2127)
 
-<img src="docs/assets/screenshot-mobile.png" alt="휴대폰 첫 화면: 쓰는 순간을 말하는 한 줄, 한 줄 설명, 입산 마감 시각을 적은 AI 답 0/30, 날짜 칩, 설악산 공룡능선 '해 있는 동안 불가' 판정과 계산식" width="300">
+<img src="docs/assets/screenshot-mobile.png" alt="휴대폰 390px 첫 화면: 한 줄 설명, 큰 숫자 2시간과 선자령 두 답, 바뀐 답과 다음 측정일, 날짜 칩, 공룡능선 해 있는 동안 불가 카드" width="260"> <img src="docs/assets/screenshot-desktop.png" alt="데스크톱 1440px 첫 화면: 왼쪽에 설명·발견·날짜·사실·여유 코스 목록, 오른쪽에 판정 카드" width="520">
 
 </div>
 
 ## 💡 소개
 
-겨울 주말 아침, AI에게 물어본 산행 코스를 들고 집을 나서기 전에 여는 출발 마감 시계입니다. 등산객이 출발 직전에 "이 코스를 지금 출발해도 해 지기 전에 내려올 수 있나"를 한 화면에서 확인합니다.
+겨울 주말 아침, AI에게 물어본 코스를 들고 집을 나서기 전에 여는 출발 마감 시계입니다. GenRank.com이 매주 AI 서비스 6곳에 묻는 등산 질문 5개의 답 원문에서 "선자령 4~5시간" 같은 산행 시간을 뽑아, 들머리의 그날 일몰과 국립공원 입산 마감에 맞춰 **늦어도 몇 시에 출발해야 해 지기 전에 내려오는지** 계산합니다.
 
-GenRank.com은 매주 AI 서비스 6곳에 "등산하기 가장 좋은 산은?" 같은 질문을 하고 답 원문을 공개합니다. 답에는 "공룡능선 16시간 이상", "성판악 8~9시간" 같은 산행 시간이 나옵니다. 하산 시계는 이 시간을 들머리의 그날 일몰과 국립공원 입산 마감에 맞춰 **늦어도 몇 시에 출발해야 해 지기 전에 내려오는지** 계산합니다.
-
-첫 화면은 입력 없이 이번 주 AI 답에 나온 코스 카드와, 같은 답 묶음에서 세어 낸 사실(입산 마감 시각을 적은 답 수, 일몰을 말한 답 수, 해 있는 동안 끝낼 수 없는 코스 수, 같은 코스에서 AI끼리 갈린 시간)을 보여 줍니다.
+같은 코스를 AI가 답마다 다르게 말합니다. 하산 시계는 저장한 4주 답에서 코스마다 가장 짧은 답과 가장 긴 답을 찾아, **짧은 답대로 나서면 긴 답 기준 해 지고 몇 분 뒤 내려오는지** 카드마다 보여 줍니다. 12월 20일 측정까지 4주 답에서는 왕복 시간 답이 둘 이상인 코스 21곳 중 12곳의 출발 마감이 1시간 이상 갈렸고, 선자령은 네이버 AI탭이 같은 주에 3시간 30분~4시간과 5시간~6시간으로 답해 2시간 차이가 났습니다([전체 표](https://hasan-clock.vercel.app/findings)). 매주 일요일 새 측정이 오면 답이 바뀐 코스와 출발 마감 변화를 첫 화면에 적습니다.
 
 ## 🚀 빠른 시작
-
-> [!NOTE]
-> Node.js 24가 필요하고, 설치할 npm 의존성은 없습니다.
 
 ```bash
 cp .env.example .env      # GENRANK_API_KEY 값을 채웁니다
@@ -35,35 +26,52 @@ npm start                 # http://localhost:3030
 npm test                  # 가짜 GenRank API로 자동 확인(키 없이 실행)
 ```
 
-`.env`는 `.gitignore` 대상입니다. Upstash Redis 환경 변수가 없으면 받은 응답을 `.cache/kv`에 저장해 다시 씁니다.
+Node.js 24가 필요하고 설치할 npm 의존성은 없습니다. 서버가 부르는 GenRank.com API(`https://www.genrank.com/api/v2`, `language=ko`, 키는 서버에서만 `Authorization: Bearer`)는 `GET /runs?weeks=4`(완료된 측정 주, 15분 간격), `GET /categories/places-travel-mountains/questions?limit=50`(질문 목록), `GET /questions/results?slugs=…`(최신 주 답 원문), `GET /questions/{slug}/results?week=…`(지난 3주 답)입니다. 측정 주마다 한 번 받아 저장하고 다시 씁니다.
 
-## 🔌 API 경로
+| 대표 주소 | og:title 예(12월 20일 측정, 12월 24일 기준) |
+| --- | --- |
+| [`/`](https://hasan-clock.vercel.app/) | 하산 시계 · 12월 24일(목) 설악산 공룡능선 해 있는 동안 불가 |
+| [`/findings`](https://hasan-clock.vercel.app/findings) | AI 답에 따라 출발 마감이 1시간 이상 갈리는 코스 12곳 · 선자령 대관령 순환 2시간 · 하산 시계 |
+| [`/course/seonjaryeong`](https://hasan-clock.vercel.app/course/seonjaryeong) | 선자령 대관령 순환 12월 24일(목) 늦어도 12:11 출발 · 하산 시계 |
 
-서버가 부르는 GenRank.com API(`https://www.genrank.com/api/v2`, 모두 `language=ko`)입니다. 키는 서버에서만 `Authorization: Bearer`로 보냅니다.
+## 🎨 화면 설계
 
-| 경로 | 쓰는 곳 | 호출 주기 |
-| --- | --- | --- |
-| `GET /runs?weeks=4` | 마지막으로 측정이 끝난 주 확인 | 15분에 한 번(일요일 60분) |
-| `GET /categories/places-travel-mountains/questions?limit=50` | ‘산 및 등산로’ 질문 목록 | 측정 주마다 한 번 |
-| `GET /questions/results?slugs=…` | 최신 주의 질문별 AI 답 원문 | 측정 주마다 한 번 |
-| `GET /questions/{slug}/results?week=…` | 지난 3주 답(측정 추이) | 주·질문마다 한 번 |
+종이 지도와 등산 안내판에서 가져온 색입니다. 바탕은 미색 종이 `--paper #f2ede3`, 카드 `#fbf8f2`, 글자 먹색 `--ink #1d2127`, 보조 글자 `--sub #5f5a50`, 선 `--rule #d9d0bf`. 일조 막대의 낮은 `--day #f0c36d`, 밤은 `--night #3a414e`, 산행 구간은 `--hike #c4471a`이고, "해 있는 동안 불가"와 해 진 뒤 걷는 시간에만 `--warn #b3261e`를 씁니다. 판정 시각과 큰 숫자는 Noto Serif KR 800, 나머지는 Pretendard(없으면 Apple SD Gothic Neo·맑은 고딕) 400·600·700입니다. 묶음은 선 굵기(2px 먹색, 1px 미색)로 나누고 그라데이션·그림자·이모지 아이콘은 쓰지 않습니다. 스타일은 페이지마다 첫 HTML의 `<style>`에 들어 있습니다([lib/render.mjs](lib/render.mjs)).
+
+390×844 휴대폰 첫 화면을 Playwright로 열어 잰 배치입니다(좌우 여백 18px, y는 위에서 px).
+
+| y | 높이 | 내용 | 글자 |
+| --- | --- | --- | --- |
+| 0 | 64 | 머리줄: 산 그림 + 하산 시계, 출처 GenRank.com | 21px 세리프 800 |
+| 73 | 72 | 쓰는 순간과 하는 일 한 줄 | 17px 700, 앞 구절 산행색 |
+| 160 | 120 | 발견: 큰 숫자(해 지고 더 걷는 시간), 코스와 두 답 링크, 갈린 코스 수 | 숫자 38px 세리프 800 경고색 |
+| 297 | 56 | 이번 측정에서 바뀐 답, 다음 측정일 | 13px |
+| 370 | 96 | 날짜 칩(오늘·내일·토·일·달력), 걸음, 가까운 순 | 높이 44px |
+| 509 | 678 | 첫 카드: 코스, 판정(y 576), 계산식, 일조 막대, 알림·캘린더·공유(y 755) | 판정 28px 세리프 800 |
+
+320·390·1440px 모두 가로 넘침 0px이고, 버튼·날짜 칩·선택 칸은 모두 높이 44px, 알림·캘린더·공유 버튼은 세 폭에서 같은 크기(폭 125·83·72px)입니다. 1080px부터 왼쪽 23rem 칸(설명·발견·날짜·사실·여유 코스 목록)과 오른쪽 카드 칸의 2단으로 바뀝니다.
+
+## 🔌 주소
 
 이 서비스의 주소는 아래와 같고, 모든 화면은 서버에서 HTML로 그립니다. `?date=YYYY-MM-DD`와 `?pace=ai|slow|slower`를 붙일 수 있습니다.
 
 | 주소 | 내용 |
 | --- | --- |
-| `/` | 이번 주 코스 카드, 출발 마감 판정, AI 답에서 찾은 사실 |
+| `/` | 이번 주 코스 카드, 출발 마감 판정, 답마다 갈린 코스, 바뀐 답, AI 답에서 찾은 사실 |
+| `/findings` | 같은 코스를 AI 답마다 다르게 말해 갈리는 출발 마감 전체 표, 근거 인용, 바뀐 답 |
 | `/course/{코스}` | 코스 하나와 7일 출발 마감표. 예: `/course/taebaek-yuilsa` |
 | `/mountain/{산}` | 산 하나의 코스들. 예: `/mountain/설악산` |
 | `/question/{질문 slug}` | 질문 하나의 AI 답과 거기서 뽑은 시간. 예: `/question/mountains-hiking-ko` |
 | `/category/places-travel-mountains` | 질문 목록과 답에 나온 산 |
 | `/calendar/{코스}.ics` | 출발 마감 일정(30분 전 알림) |
-| `/og/home.png`, `/og/course/{코스}.png` | 공유 그림 |
+| `/og/home.png`, `/og/findings.png`, `/og/course/{코스}.png`, `/og/question/{질문 slug}.png` | 페이지마다 다른 공유 그림 |
 | `/sitemap.xml`, `/robots.txt` | 검색 노출 |
 
 ## ✨ 주요 기능
 
 - **출발 마감 판정** — `출발 마감 = min(일몰 − 소요 시간, 공식 입산 마감)`. 해 있는 시간보다 긴 코스는 "해 있는 동안 불가"와 모자란 시간을 보여 줍니다.
+- **답마다 갈리는 출발 마감** — 저장한 모든 측정 주의 답에서 코스마다 가장 짧은 답과 가장 긴 답으로 출발 마감을 각각 계산하고, 짧은 답대로 나서면 긴 답 기준 해 지고 몇 분 뒤 내려오는지 카드와 `/findings`에 보여 줍니다. 답끼리 비교할 때는 왕복 시간만 씁니다. 시간 앞에 '편도', '구간', '~까지'가 붙은 답, 한 문장에 산을 여럿 나열한 답, 가장 긴 답의 절반보다 짧은 답은 뺍니다.
+- **바뀐 답과 다음 측정** — 최신 측정에서 지난 측정보다 소요 시간이 바뀐 코스와 출발 마감 변화, 다음 측정일을 첫 화면에 적습니다.
 - **답 원문 인용** — 카드마다 AI별 소요 시간, 120자 안의 원문 인용, GenRank.com 질문 페이지 링크, 측정 주를 붙입니다.
 - **입산 통제 시각** — 국립공원공단 입산시간지정제 표의 시각과 출처 링크를 코스마다 보여 줍니다. 동절기 달은 공원마다 다르게 적용합니다(북한산 12~2월, 대부분 11~3월).
 - **다시 계산** — 날짜, 걸음(AI 추정 그대로 / 25% 더 / 50% 더), 내 위치(가까운 순 정렬)를 바꾸면 브라우저에서 바로 다시 계산합니다. 위치는 서버로 보내지 않습니다.
@@ -76,7 +84,6 @@ npm test                  # 가짜 GenRank API로 자동 확인(키 없이 실�
 2. 날짜 칩(오늘·내일·이번 주말)이나 달력, 걸음을 바꾸면 판정, 계산식, 일조 막대, 카드 모양, 탭 제목이 함께 바뀝니다.
 3. 카드의 "출발 마감 알림"이나 "캘린더"로 마감 30분 전에 알림을 받습니다. "7일 마감표"는 코스 페이지로 이동합니다.
 
-<img src="docs/assets/screenshot-desktop.png" alt="데스크톱 첫 화면: 왼쪽에 설명·날짜·사실·여유 있는 코스 목록, 오른쪽에 판정 카드" width="720">
 
 ## 🔍 데이터 처리
 

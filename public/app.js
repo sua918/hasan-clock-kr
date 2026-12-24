@@ -1,6 +1,7 @@
 // 브라우저 쪽 동작: 날짜·걸음·내 위치가 바뀌면 서버와 같은 계산(lib/plan.mjs)으로 카드를 다시 쓴다.
 // 위치는 거리 계산에만 쓰고 서버로 보내지 않는다. GenRank API는 서버만 부른다.
 import { cardKind, cardOrder, dateKo, distanceKm, fmtClock, formulaText, planCourse, shareText, timelineSvg, verdictText, windowText } from './plan.mjs';
+import { changeShift, gapPlan, gapText, headlineFinding, headlineHtml, shiftText, spreadRows } from './findings.mjs';
 
 const data = JSON.parse(document.getElementById('hc-data').textContent);
 const byId = new Map(data.courses.map((c) => [c.id, c]));
@@ -44,6 +45,8 @@ function updateCard(el) {
   v.className = `verdict ${plan.possible ? 'ok' : 'no'}`;
   v.innerHTML = plan.possible ? `늦어도 <b>${fmtClock(plan.deadline)}</b> 출발` : '해 있는 동안 불가';
   el.querySelector('[data-f]').textContent = formulaText(plan, c.estimate);
+  const g = el.querySelector('[data-g]');
+  if (g) g.innerHTML = gapText(gapPlan(c, c.spread, state.date, state.pace));
   el.querySelector('[data-tl]').innerHTML = timelineSvg(plan);
   el.querySelector('[data-s]').innerHTML = `일출 <b>${fmtClock(plan.sunrise)}</b> · 일몰 <b>${fmtClock(plan.sunset)}</b> · 어두워짐 ${fmtClock(plan.civilDusk)}`;
   const ctl = controlHtml(c, plan);
@@ -78,6 +81,18 @@ function render() {
     document.querySelector('[data-fact-impossible-text]').innerHTML = `<b><span data-fact-date>${esc(dateKo(state.date))}</span> 해 있는 동안 못 끝내는 코스${imp.length ? `: ${imp.map(link).join(', ')}` : ' 없음'}</b><details><summary>근거 보기</summary><p>이번 주 답에 소요 시간이 나온 코스 ${current.length}곳을 들머리 좌표의 일출·일몰로 계산했습니다. 공식 입산 마감이 ‘일몰 − 소요 시간’보다 이른 코스는 ${ctl.length}곳입니다${ctl.length ? `: ${ctl.map(link).join(', ')}` : ''}.</p></details>`;
   }
   for (const el of document.querySelectorAll('[data-list-date]')) el.textContent = dateKo(state.date);
+  // 첫 화면 위쪽 발견(lib/findings.mjs headlineHtml, 서버와 같은 문장)
+  const find = document.querySelector('[data-find]');
+  if (find) {
+    const head = headlineFinding(spreadRows(data.courses.map((c) => ({ ...c, course: { ...c, name: c.courseName }, latest: [], older: [] })), state.date, state.pace), data.multi);
+    if (head) find.innerHTML = headlineHtml(head);
+    const split = document.querySelector('[data-fact-split]');
+    if (head && split) split.innerHTML = `${head.over60}<small>/${head.total}</small>`;
+  }
+  // 바뀐 답 줄의 출발 마감 변화(lib/render.mjs changesHtml과 같은 문장)
+  const shiftEl = document.querySelector('[data-change-shift]');
+  const ch = data.change && byId.get(data.change.id);
+  if (shiftEl && ch) shiftEl.textContent = shiftText(changeShift(ch, data.change.before, data.change.after, state.date, state.pace).shift);
   // 데스크톱 왼쪽 칸의 여유 있는 코스 목록(lib/render.mjs okListInner와 같은 형식)
   const okBox = document.querySelector('[data-oklist]');
   if (okBox) {

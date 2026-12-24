@@ -6,14 +6,16 @@ import { pathToFileURL } from 'node:url';
 import { GenRankError, getSnapshot } from './lib/genrank.mjs';
 import { buildView, catalog, planAll } from './lib/build.mjs';
 import { addDays, defaultDate, formulaText, isDate, kstNow, PACES, planCourse } from './lib/plan.mjs';
-import { CATEGORY_PATH, coursePath, mountainPath, questionPath, renderCategory, renderCourse, renderHome, renderMessage, renderMountain, renderQuestion } from './lib/render.mjs';
-import { renderOgPng } from './lib/og.mjs';
+import { CATEGORY_PATH, coursePath, FINDINGS_PATH, mountainPath, questionPath, renderCategory, renderCourse, renderFindings, renderHome, renderMessage, renderMountain, renderQuestion } from './lib/render.mjs';
+import { countEn, findingsOgText, questionOgText, renderOgPng, renderOgText } from './lib/og.mjs';
+import { findingsSummary } from './lib/findings.mjs';
 import { deadlineIcs } from './lib/ics.mjs';
 
 const STATIC = {
   '/static/app.js': ['public/app.js', 'text/javascript; charset=utf-8'],
   '/static/plan.mjs': ['lib/plan.mjs', 'text/javascript; charset=utf-8'],
   '/static/sun.mjs': ['lib/sun.mjs', 'text/javascript; charset=utf-8'],
+  '/static/findings.mjs': ['lib/findings.mjs', 'text/javascript; charset=utf-8'],
   '/favicon.svg': ['public/favicon.svg', 'image/svg+xml'],
 };
 
@@ -36,10 +38,10 @@ const nowMs = () => (process.env.NOW_ISO ? Date.parse(process.env.NOW_ISO) : Dat
 function readParams(url) {
   const now = nowMs();
   const today = kstNow(now).date;
-  // 자바스크립트 없이 폼을 보낼 때: 달력 칸(date-pick)을 바꿨으면(화면에 그렸던 from과 다르면) 그 값을, 아니면 날짜 칩(date)을 쓴다.
+  // 자바스크립트 없이 폼을 보낼 때: 달력 칸(date-pick)을 바꿨거나(화면에 그렸던 from과 다르면) 선택된 날짜 칩이 없으면 그 값을, 아니면 날짜 칩(date)을 쓴다.
   const pick = url.searchParams.get('date-pick');
   let date = url.searchParams.get('date');
-  if (pick && pick !== url.searchParams.get('from')) date = pick;
+  if (pick && (pick !== url.searchParams.get('from') || !date)) date = pick;
   const valid = isDate(date) && date >= addDays(today, -1) && date <= addDays(today, 366);
   const pace = PACES[url.searchParams.get('pace')] ? url.searchParams.get('pace') : 'ai';
   // dateFixed: 주소에 유효한 날짜가 명시됨. 공유 미리보기(og:image, og:url)에 그 날짜를 그대로 붙인다.
@@ -71,7 +73,7 @@ async function loadView() {
 }
 
 function sitemapXml(base, view) {
-  const paths = ['/', CATEGORY_PATH, ...view.questions.map((q) => questionPath(q.slug)), ...[...new Set(view.courses.map((c) => c.mountain))].map(mountainPath), ...view.courses.map((c) => coursePath(c.id))];
+  const paths = ['/', FINDINGS_PATH, CATEGORY_PATH, ...view.questions.map((q) => questionPath(q.slug)), ...[...new Set(view.courses.map((c) => c.mountain))].map(mountainPath), ...view.courses.map((c) => coursePath(c.id))];
   const urls = paths.map((p) => `<url><loc>${base}${p.replace(/&/g, '&amp;')}</loc><lastmod>${view.latestWeek}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -122,9 +124,21 @@ async function handle(req, res) {
         const row = view.courses.find((c) => c.id === decodeSeg(m[1]));
         if (row) png = renderOgPng({ plan: planCourse(row.course, row.estimate, date, pace), name: row.course.en, date });
       }
+      if (!png && path === '/og/findings.png') {
+        const head = findingsSummary(view.courses, view.weeks, date, pace).head;
+        if (head) png = renderOgText(findingsOgText(head, view.weeks, view.latestWeek, date));
+      }
+      if (!png && (m = path.match(/^\/og\/question\/([^/]+)\.png$/))) {
+        const q = view.questions.find((x) => x.slug === decodeSeg(m[1]));
+        if (q) {
+          const latest = view.latest.filter((a) => a.slug === q.slug);
+          const trails = new Set(latest.flatMap((a) => a.claims.map((c) => c.course))).size;
+          png = renderOgText(questionOgText(q.slug, trails, latest.length, view.latestWeek));
+        }
+      }
       if (!png) {
         const planned = planAll(view, date, pace);
-        png = renderOgPng({ name: 'HASAN CLOCK', date, facts: `${planned.current.length} TRAILS FROM AI ANSWERS  WEEK ${view.latestWeek}` });
+        png = renderOgPng({ name: 'HASAN CLOCK', date, facts: `${countEn(planned.current.length, 'TRAIL')} FROM AI ANSWERS  WEEK ${view.latestWeek}` });
       }
     } catch (err) {
       if (!(err instanceof GenRankError)) throw err;
@@ -179,6 +193,15 @@ async function handle(req, res) {
       const q = view.questions.find((x) => x.slug === slug);
       if (!q) return send(res, 404, renderMessage({ kind: 'empty', title: '질문을 찾지 못했습니다', heading: 'GenRank.com ‘산 및 등산로’에 없는 질문 주소입니다', message: `측정 중인 질문은 ${view.questions.length}개입니다.`, retry: CATEGORY_PATH, base }));
       return send(res, 200, renderQuestion(view, q, { base }));
+    } catch (err) {
+      return failPage(res, err, base, retry);
+    }
+  }
+
+  if (path === FINDINGS_PATH || path === `${FINDINGS_PATH}/`) {
+    try {
+      const view = await loadView();
+      return send(res, 200, renderFindings(view, planAll(view, date, pace), { date, pace, base, now, dateFixed }));
     } catch (err) {
       return failPage(res, err, base, retry);
     }

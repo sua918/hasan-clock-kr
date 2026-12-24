@@ -44,12 +44,18 @@ test('정상 응답: 첫 화면·코스·검색 노출 파일', async (t) => {
   await t.test('사실 숫자는 API 응답에서 계산한다', async () => {
     const html = bodies.find(([p]) => p === '/')[2];
     const nums = [...html.matchAll(/<span class="n"[^>]*>(\d+)<small>\/(\d+)<\/small>/g)].map((m) => `${m[1]}/${m[2]}`);
-    // 휴대폰 첫 줄 큰 숫자(입산 마감 시각을 적은 답) 1/4, 사실 목록: 입산 마감 시각 1/4, 일몰 언급 1/4, 해 있는 동안 불가 코스 1/2
-    assert.deepEqual(nums, ['1/4', '1/4', '1/4', '1/2']);
-    assert.match(html, /<p class="topfact"><span class="n">1<small>\/4<\/small><\/span><span class="t"><b>국립공원 입산 마감 시각을 적은 AI 답<\/b>/);
+    // 사실 목록: 입산 마감 시각 1/4, 일몰 언급 1/4, 해 있는 동안 불가 코스 1/2, 답에 따라 출발 마감이 1시간 이상 갈리는 코스 1/1
+    assert.deepEqual(nums, ['1/4', '1/4', '1/2', '1/1']);
+    // 첫 화면 위쪽 발견: 유일사를 ChatGPT는 4시간, Claude는 5시간으로 답함 → 짧은 답대로 나서면 해 지고 1시간 뒤 하산
+    assert.match(html, /<section class="topfact" aria-labelledby="find-h" data-find><span class="n">1<small>시간<\/small><\/span><span class="t"><b id="find-h">같은 코스를 짧게 말한 AI 답대로 나서면 해 지고 더 걷는 시간<\/b>/);
+    assert.match(html, /<a href="#c-taebaek-yuilsa">태백산 유일사 → 천제단<\/a> · 짧은 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountains-hiking-ko">ChatGPT 12\/20 답\(4시간\)<\/a> · 긴 답 <a href="https:\/\/www\.genrank\.com\/ko-kr\/q\/mountain-trails-beginners-ko">Claude 12\/20 답\(5시간\)<\/a>/);
+    assert.match(html, /왕복 시간 답이 둘 이상인 코스 1곳 중 1곳은 답에 따라 출발 마감이 1시간 이상 갈립니다 · <a class="go" href="\/findings">/);
+    // 다시 올 이유: 답이 바뀐 코스와 다음 측정일
+    assert.match(html, /<p class="changes"><b>12월 20일 측정에서 답이 바뀐 코스 없음<\/b> · 다음 측정 12월 27일\(일\)<\/p>/);
+    // 코스 카드: 답에 따라 갈리는 출발 마감
+    const card = html.slice(html.indexOf('id="c-taebaek-yuilsa"'));
+    assert.match(card, /<p class="gapline" data-g><b>답에 따라 출발 마감 \d\d:\d\d~\d\d:\d\d<\/b> · ChatGPT 12\/20 답\(4시간\)대로 \d\d:\d\d에 나서면 Claude 12\/20 답\(5시간\) 기준 해 지고 <b class="late">1시간<\/b> 뒤 하산<\/p>/);
     assert.match(html, /<h1 class="lede"><span class="who">겨울 주말 아침, 집을 나서기 전에 여는 시계\.<\/span> AI가 말한 산행 시간과 오늘 일몰을 맞춰, 늦어도 몇 시에 출발해야 하는지 알려 줍니다\.<\/h1>/);
-    assert.match(html, /매주 새 측정 · 날짜·걸음을 바꾸면 일몰에 맞춰 다시 계산/);
-    assert.match(html, /<span class="n">1<small>시간<\/small><\/span>/, '유일사 4시간과 5시간의 차이');
   });
 
   await t.test('코스·산·질문·카테고리 주소', async () => {
@@ -59,7 +65,7 @@ test('정상 응답: 첫 화면·코스·검색 노출 파일', async (t) => {
     assert.match(html, /<title>[^<]*태백산[^<]*유일사[^<]*<\/title>/);
     assert.match(meta(html, 'property', 'og:image') || '', /\/og\/course\/taebaek-yuilsa\.png/);
     assert.match(html, /12월 26일/);
-    for (const p of ['/mountain/' + encodeURIComponent('태백산'), '/question/mountains-hiking-ko', '/category/places-travel-mountains']) {
+    for (const p of ['/mountain/' + encodeURIComponent('태백산'), '/question/mountains-hiking-ko', '/category/places-travel-mountains', '/findings']) {
       assert.equal((await get(p)).status, 200, p);
     }
     assert.equal((await get('/course/nope')).status, 404);
@@ -80,7 +86,13 @@ test('정상 응답: 첫 화면·코스·검색 노출 파일', async (t) => {
     const ics = await get('/calendar/taebaek-yuilsa.ics?date=2026-12-26');
     assert.match(ics.headers.get('content-type'), /text\/calendar/);
     assert.match(ics.body.toString(), /BEGIN:VEVENT/);
-    for (const p of ['/static/app.js', '/static/plan.mjs', '/static/sun.mjs']) await get(p);
+    for (const p of ['/static/app.js', '/static/plan.mjs', '/static/sun.mjs', '/static/findings.mjs']) assert.equal((await get(p)).status, 200, p);
+    assert.match(sm.body.toString(), /<loc>http:\/\/127\.0\.0\.1:\d+\/findings<\/loc>/);
+    for (const p of ['/og/findings.png?date=2026-12-26', '/og/question/mountains-hiking-ko.png']) {
+      const img = await get(p);
+      assert.equal(img.headers.get('content-type'), 'image/png', p);
+      assert.deepEqual([...img.body.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47], p);
+    }
   });
 
   await t.test('키는 서버에서만 쓰고 응답에는 싣지 않는다', () => {
@@ -166,8 +178,8 @@ test('개별 페이지마다 다른 title·description·og:image·canonical(PUBL
     await app.stop();
     await mock.close();
   });
-  const pages = ['/', '/course/taebaek-yuilsa', '/course/seorak-gongryong', `/mountain/${encodeURIComponent('태백산')}`, '/question/mountains-hiking-ko', '/question/mountain-trails-beginners-ko', '/category/places-travel-mountains'];
-  const seen = { title: new Set(), description: new Set(), canonical: new Set() };
+  const pages = ['/', '/course/taebaek-yuilsa', '/course/seorak-gongryong', `/mountain/${encodeURIComponent('태백산')}`, '/question/mountains-hiking-ko', '/question/mountain-trails-beginners-ko', '/category/places-travel-mountains', '/findings'];
+  const seen = { title: new Set(), description: new Set(), canonical: new Set(), image: new Set() };
   for (const p of pages) {
     const r = await app.get(p);
     assert.equal(r.status, 200, p);
@@ -179,13 +191,14 @@ test('개별 페이지마다 다른 title·description·og:image·canonical(PUBL
     assert.ok(title && description, `${p} 제목·설명`);
     assert.equal(canonical, `${BASE}${p}`, `${p} canonical`);
     assert.equal(meta(html, 'property', 'og:url'), canonical, `${p} og:url`);
-    assert.match(image || '', /^https:\/\/hasan\.example\/og\/(home|course\/[a-z-]+)\.png$/, `${p} og:image`);
+    assert.match(image || '', /^https:\/\/hasan\.example\/og\/(home|findings|course\/[a-z-]+|question\/[a-z0-9-]+)\.png$/, `${p} og:image`);
     assert.equal(meta(html, 'property', 'og:title'), title);
     seen.title.add(title);
     seen.description.add(description);
     seen.canonical.add(canonical);
+    seen.image.add(image);
   }
-  for (const [k, set] of Object.entries(seen)) assert.equal(set.size, pages.length, `${k}가 페이지마다 다르다`);
+  for (const [k, set] of Object.entries(seen)) assert.equal(set.size, k === 'image' ? pages.length - 2 : pages.length, `${k}가 페이지마다 다르다`);
   const course = (await app.get('/course/seorak-gongryong')).body.toString('utf8');
   assert.match(meta(course, 'property', 'og:image'), /\/og\/course\/seorak-gongryong\.png$/);
   assert.match((await app.get('/sitemap.xml')).body.toString(), /<loc>https:\/\/hasan\.example\/course\/taebaek-yuilsa<\/loc>/);
@@ -203,9 +216,44 @@ test('카드 모양은 판정에 따라 다르다: 불가·빠듯함은 펼친 �
   const cards = [...html.matchAll(/<article class="course k-(no|tight|ok)" id="c-([a-z-]+)"[^>]*><details( open)?>/g)].map((m) => `${m[2]}:${m[1]}${m[3] ? ':open' : ''}`);
   assert.deepEqual(cards, ['seorak-gongryong:no:open', 'taebaek-yuilsa:ok']);
   // 데스크톱 왼쪽 칸의 여유 있는 코스 목록이 첫 HTML에 글로 들어 있다
-  assert.match(html, /<section class="oklist"[^>]*><h2 id="ok-h">12월 26일\(토\) 여유 있는 코스 1곳<\/h2><ol><li><a href="#c-taebaek-yuilsa" data-open-card>태백산 유일사 → 천제단<\/a><span>늦어도 <b>\d\d:\d\d<\/b> 출발<\/span><\/li><\/ol>/);
+  assert.match(html, /<section class="oklist"[^>]*><div data-oklist><h2 id="ok-h">12월 26일\(토\) 여유 있는 코스 1곳<\/h2><ol><li><a href="#c-taebaek-yuilsa" data-open-card>태백산 유일사 → 천제단<\/a><span>늦어도 <b>\d\d:\d\d<\/b> 출발<\/span><\/li><\/ol>/);
   // 접힌 줄에도 판정·인용·GenRank 링크가 첫 HTML에 있다
   const ok = html.slice(html.indexOf('id="c-taebaek-yuilsa"'));
   assert.match(ok, /늦어도 <b>\d\d:\d\d<\/b> 출발/);
   assert.match(ok, /https:\/\/www\.genrank\.com\/ko-kr\/q\/mountain-trails-beginners-ko/);
+});
+
+test('발견 페이지: 답마다 갈린 코스 표, 근거 인용, GenRank 링크, 측정 주', async (t) => {
+  const mock = await startMock('ok');
+  const app = await startApp({ GENRANK_API_BASE: mock.url, GENRANK_API_KEY: KEY });
+  t.after(async () => {
+    await app.stop();
+    await mock.close();
+  });
+  const r = await app.get('/findings?date=2026-12-26');
+  assert.equal(r.status, 200);
+  const html = r.body.toString('utf8');
+  assert.match(html, /<title>AI 답에 따라 출발 마감이 1시간 이상 갈리는 코스 1곳 · 태백산 유일사 → 천제단 1시간 · 하산 시계<\/title>/);
+  assert.match(meta(html, 'name', 'description'), /왕복 소요 시간이 둘 이상 나온 코스 1곳 중 1곳은 답에 따라 12월 26일\(토\) 출발 마감이 1시간 이상 갈립니다/);
+  assert.match(meta(html, 'property', 'og:image'), /\/og\/findings\.png\?date=2026-12-26$/);
+  assert.match(html, /<h1>같은 코스, AI 답에 따라 갈리는 출발 마감<\/h1>/);
+  // 근거: 두 답의 원문 인용, GenRank.com 질문 페이지, 측정 주
+  assert.match(html, /태백산 유일사 코스는 왕복 약 4시간 걸립니다/);
+  assert.match(html, /태백산 유일사 코스는 왕복 5시간 정도 잡으세요/);
+  assert.match(html, /<table class="find">.*태백산 유일사 → 천제단.*ChatGPT 12\/20 답\(4시간\).*Claude 12\/20 답\(5시간\).*해 지고 1시간 뒤 하산/s);
+  assert.match(html, /12\/20 주 측정/);
+  assert.match(html, /id="changes">12월 20일 측정에서 답이 바뀐 코스 0곳 · 다음 측정 12월 27일\(일\)/);
+  // 스크립트가 없는 페이지라 거리 정렬 버튼을 싣지 않는다
+  assert.ok(!html.includes('data-locate'), '발견 페이지에 가까운 순 버튼이 없다');
+  // 코스 카드가 없는 페이지라 사실 목록의 코스 링크는 코스 페이지로 보내고, 자기 자신 링크는 싣지 않는다
+  assert.ok(!html.includes('href="#c-'), '발견 페이지에 카드 앵커 링크가 없다');
+  assert.ok(!html.includes('전체 표 →'), '발견 페이지에 자기 자신 링크가 없다');
+  // 스크립트 없이 달력으로 고른 날짜(선택된 칩 없음)에서 걸음만 바꿔 보내도 그 날짜를 유지한다
+  const kept = (await app.get('/findings?from=2026-12-27&date-pick=2026-12-27&pace=slower')).body.toString('utf8');
+  assert.match(kept, /출발 마감은 12월 27일\(일\)\(/);
+  // 걸음을 바꿔도 위쪽 숫자와 사실 목록 숫자가 같다
+  const slow = (await app.get('/?date=2026-12-26&pace=slower')).body.toString('utf8');
+  const top = slow.match(/왕복 시간 답이 둘 이상인 코스 (\d+)곳 중 (\d+)곳/);
+  const fact = slow.match(/data-fact-split>(\d+)<small>\/(\d+)<\/small>/);
+  assert.deepEqual([fact[2], fact[1]], [top[1], top[2]]);
 });
